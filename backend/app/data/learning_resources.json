@@ -1,0 +1,264 @@
+{
+  "resources_by_skill": {
+    "Python": {
+      "theory": "Master Python data structures (lists, dicts, sets), list comprehensions, decorators, generators, and the Global Interpreter Lock (GIL) for interviews.",
+      "video": "https://www.youtube.com/watch?v=_uQrJ0TkZlc",
+      "docs": "https://docs.python.org/3/tutorial/",
+      "task": "Write a script that parses a 10,000-line server log file using generators and outputs top 5 error codes in O(n) time.",
+      "mini_project": "Build a CLI Expense & Campus Mess Tracker with JSON persistence and unit tests using pytest."
+    },
+    "Java": {
+      "theory": "Understand JVM architecture, HashMap internal working (buckets + red-black tree in Java 8+), equals/hashCode contract, and Java Streams API.",
+      "video": "https://www.youtube.com/watch?v=eIrMbAQSU34",
+      "docs": "https://docs.oracle.com/en/java/javase/21/docs/api/",
+      "task": "Implement a custom thread-safe LRU Cache using LinkedHashMap or Doubly Linked List + ConcurrentHashMap.",
+      "mini_project": "Create a Student Course Registration Console App with Java Streams, Collections, and custom exceptions."
+    },
+    "C++": {
+      "theory": "Learn C++ STL containers (vector, unordered_map, priority_queue), move semantics, smart pointers (unique_ptr, shared_ptr), and vtable polymorphism.",
+      "video": "https://www.youtube.com/watch?v=vLnPwxZdW4Y",
+      "docs": "https://en.cppreference.com/w/",
+      "task": "Solve 5 classic C++ STL problems using lower_bound, upper_bound, and custom priority_queue comparators.",
+      "mini_project": "Build an In-Memory Key-Value Store supporting TTL expiration in modern C++17."
+    },
+    "JavaScript": {
+      "theory": "Deep dive into the JS Event Loop (microtask vs macrotask queues), closures, lexical scope, prototypes, this binding, and Promise combinators.",
+      "video": "https://www.youtube.com/watch?v=8aGhZQkoFbQ",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "task": "Implement custom polyfills for Promise.all, Array.prototype.reduce, debounce, and throttle from scratch.",
+      "mini_project": "Build a Debounced Live Campus Search & Filter Widget with zero external libraries."
+    },
+    "TypeScript": {
+      "theory": "Master strict type narrowing, generics, utility types (Pick, Omit, Partial, Record), discriminated unions, and runtime validation with Zod.",
+      "video": "https://www.youtube.com/watch?v=30LWjhZzg50",
+      "docs": "https://www.typescriptlang.org/docs/",
+      "task": "Refactor a dynamic API response handler to use discriminated unions and generic type guards with zero 'any' types.",
+      "mini_project": "Build a Type-Safe Campus Event Form Validator using TypeScript + Zod."
+    },
+    "React": {
+      "theory": "Understand React Fiber reconciliation, keys, custom hooks, useEffect cleanup, stale closures, and performance optimization with useMemo/React.memo.",
+      "video": "https://www.youtube.com/watch?v=bMknfKXIFA8",
+      "docs": "https://react.dev/learn",
+      "task": "Build a custom useDebounce and useFetch hook with AbortController cancellation and loading/error states.",
+      "mini_project": "Create an Interactive Kanban Placement Application Tracker with drag-and-drop columns."
+    },
+    "Next.js": {
+      "theory": "Compare SSR, SSG, ISR, and React Server Components (RSC), App Router layouts, dynamic metadata for SEO, and API route handlers.",
+      "video": "https://www.youtube.com/watch?v=wm5gMKuwSYk",
+      "docs": "https://nextjs.org/docs",
+      "task": "Implement a dynamic SEO-optimized company profile route with server-side data fetching and loading skeletons.",
+      "mini_project": "Build a Campus Interview Experiences Blog with Server Components and markdown rendering."
+    },
+    "Node.js": {
+      "theory": "Learn libuv non-blocking I/O, EventEmitter, Streams, Buffer handling, Cluster mode, and Express middleware security best practices.",
+      "video": "https://www.youtube.com/watch?v=TlB_eWDSMt4",
+      "docs": "https://nodejs.org/en/docs",
+      "task": "Stream a 50MB CSV dataset through a Node Transform stream and aggregate metrics without spiking memory.",
+      "mini_project": "Build a Rate-Limited URL Shortener REST API with Express and in-memory/Redis analytics."
+    },
+    "FastAPI": {
+      "theory": "Master async/await endpoints, Pydantic v2 schema validation, Depends() dependency injection, BackgroundTasks, and OpenAPI auto-docs.",
+      "video": "https://www.youtube.com/watch?v=7t2alSnE2-I",
+      "docs": "https://fastapi.tiangolo.com/",
+      "task": "Create a paginated FastAPI endpoint with Pydantic validation, custom HTTPException handler, and pytest TestClient.",
+      "mini_project": "Build a Student Resume Skill Extractor API using FastAPI and SQLAlchemy."
+    },
+    "Spring Boot": {
+      "theory": "Understand IoC container, Spring Beans lifecycle, @RestController, Spring Data JPA N+1 query fixes, and Spring Security JWT filters.",
+      "video": "https://www.youtube.com/watch?v=9SGDpanrc8U",
+      "docs": "https://spring.io/projects/spring-boot",
+      "task": "Build a CRUD REST controller with @Valid DTO validation, @ControllerAdvice global error handling, and JPA pagination.",
+      "mini_project": "Develop a Placement Drive Registration Service with Spring Boot + PostgreSQL."
+    },
+    "PostgreSQL": {
+      "theory": "Master B-Tree vs GIN indexes, EXPLAIN ANALYZE query plans, window functions (ROW_NUMBER, DENSE_RANK, LAG), CTEs, and ACID isolation levels.",
+      "video": "https://www.youtube.com/watch?v=qw--VYLpxG4",
+      "docs": "https://www.postgresql.org/docs/",
+      "task": "Solve 8 SQL interview queries: 2nd highest salary per department, running totals, and duplicate detection.",
+      "mini_project": "Design a normalized 6-table Placement Database Schema with composite indexes and migration scripts."
+    },
+    "SQL": {
+      "theory": "Review INNER/LEFT/SELF joins, GROUP BY vs HAVING, subqueries vs CTEs, window functions, and query optimization fundamentals.",
+      "video": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+      "docs": "https://www.postgresql.org/docs/current/sql.html",
+      "task": "Write SQL queries to compute 7-day student active retention and top 3 performers per branch.",
+      "mini_project": "Create an Analytics SQL Query Pack for an E-Commerce Orders dataset."
+    },
+    "MongoDB": {
+      "theory": "Understand document embedding vs referencing, aggregation pipeline ($match, $group, $lookup), compound indexes, and TTL indexes.",
+      "video": "https://www.youtube.com/watch?v=ExcRbA7fy_A",
+      "docs": "https://www.mongodb.com/docs/",
+      "task": "Write an aggregation pipeline that computes monthly placement offers grouped by company tier and branch.",
+      "mini_project": "Build a NoSQL Question Bank API with full-text search and tag indexing."
+    },
+    "Redis": {
+      "theory": "Learn Redis data structures (Strings, Hashes, Sorted Sets), TTL eviction policies (LRU/LFU), distributed locking, and sliding-window rate limiting.",
+      "video": "https://www.youtube.com/watch?v=jgpVdJB2sKQ",
+      "docs": "https://redis.io/docs/",
+      "task": "Implement a token-bucket rate limiter and a real-time coding contest leaderboard using Redis Sorted Sets.",
+      "mini_project": "Add a cache-aside Redis layer to a job search API and measure P95 latency improvement."
+    },
+    "Docker": {
+      "theory": "Master Dockerfiles, multi-stage builds for slim production images, layer caching, Docker Compose networking, and non-root container security.",
+      "video": "https://www.youtube.com/watch?v=3c-iBn73dDE",
+      "docs": "https://docs.docker.com/",
+      "task": "Containerize a full-stack React + API app using a multi-stage Dockerfile reducing image size by >60%.",
+      "mini_project": "Write a production docker-compose.yml orchestrating API, PostgreSQL, Redis, and healthchecks."
+    },
+    "Kubernetes": {
+      "theory": "Understand Pods, Deployments, ReplicaSets, ClusterIP/LoadBalancer Services, ConfigMaps, Secrets, and Horizontal Pod Autoscaler.",
+      "video": "https://www.youtube.com/watch?v=X48VuDVv0do",
+      "docs": "https://kubernetes.io/docs/home/",
+      "task": "Write Deployment + Service YAML manifests with liveness/readiness probes and resource limits.",
+      "mini_project": "Deploy a 2-tier microservice locally using Minikube or Kind with rolling update strategy."
+    },
+    "AWS": {
+      "theory": "Learn IAM least-privilege roles, VPC public/private subnets, EC2 Auto Scaling, S3 presigned URLs, RDS Multi-AZ, and CloudFront CDN.",
+      "video": "https://www.youtube.com/watch?v=SOTamWNgDKc",
+      "docs": "https://docs.aws.amazon.com/",
+      "task": "Architect a 3-tier highly available web deployment diagram with VPC, ALB, ECS/EC2, RDS, and S3.",
+      "mini_project": "Build a secure S3 Presigned URL File Upload Flow for student resumes."
+    },
+    "Data Structures": {
+      "theory": "Master Arrays, Linked Lists, Stacks, Queues, Trees, Heaps, HashMaps, and Graphs with exact time/space tradeoffs.",
+      "video": "https://www.youtube.com/watch?v=8hly31xKli0",
+      "docs": "https://cp-algorithms.com/",
+      "task": "Solve 5 medium problems: Merge Intervals, LRU Cache, Valid Parentheses, Level Order Traversal, and Cycle Detection.",
+      "mini_project": "Build an interactive CLI Graph & Shortest Path Visualizer for campus buildings."
+    },
+    "Algorithms": {
+      "theory": "Practice Binary Search on Answer, Sliding Window, Two Pointers, Greedy, Backtracking, and 1D/2D Dynamic Programming.",
+      "video": "https://www.youtube.com/watch?v=oBt53YbR9Kk",
+      "docs": "https://cp-algorithms.com/",
+      "task": "Solve Coin Change, Longest Increasing Subsequence, Rotten Oranges (BFS), and Number of Islands without hints.",
+      "mini_project": "Implement an Autocomplete Engine using a Trie + Top-K Frequency Heap."
+    },
+    "System Design": {
+      "theory": "Learn capacity estimation, load balancing, consistent hashing, database sharding, caching, message queues, and rate limiting.",
+      "video": "https://www.youtube.com/watch?v=i53Gi_K3o7I",
+      "docs": "https://github.com/donnemartin/system-design-primer",
+      "task": "Draft a complete HLD + LLD doc for a URL Shortener and a Notification Delivery System with bottlenecks noted.",
+      "mini_project": "Design and code the LLD for a Parking Lot or Splitwise Expense Sharing Engine using SOLID principles."
+    },
+    "DBMS": {
+      "theory": "Master Normalization (1NF–BCNF), ACID properties, Isolation Levels (Read Committed to Serializable), Deadlocks, and B+ Tree Indexing.",
+      "video": "https://www.youtube.com/watch?v=kBdlM6hNDAE",
+      "docs": "https://www.postgresql.org/docs/current/mvcc.html",
+      "task": "Analyze 5 SQL schemas for normalization anomalies and convert them cleanly to 3NF/BCNF.",
+      "mini_project": "Simulate concurrent transactions in PostgreSQL to observe dirty reads vs repeatable reads."
+    },
+    "Operating Systems": {
+      "theory": "Study Process vs Thread, CPU Scheduling (FCFS, SJF, Round Robin), Mutex vs Semaphore, Deadlock Coffman conditions, and Virtual Memory Paging.",
+      "video": "https://www.youtube.com/watch?v=vBURTt97EkA",
+      "docs": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "task": "Implement Producer-Consumer with bounded buffer locks and Banker's Deadlock Avoidance algorithm.",
+      "mini_project": "Build a CPU Process Scheduler Simulator comparing Turnaround & Waiting Times across 4 algorithms."
+    },
+    "Computer Networks": {
+      "theory": "Understand OSI vs TCP/IP layers, TCP 3-way handshake, HTTP/HTTPS TLS handshake, DNS resolution, Subnetting/CIDR, and WebSockets.",
+      "video": "https://www.youtube.com/watch?v=IPvYjXCsTg8",
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+      "task": "Trace a full browser request from DNS lookup to TLS handshake and HTTP response headers.",
+      "mini_project": "Write a multi-client TCP Chat Server using Python or Node sockets."
+    },
+    "Object-Oriented Programming": {
+      "theory": "Master Encapsulation, Abstraction, Inheritance, Runtime vs Compile-time Polymorphism, Composition over Inheritance, and SOLID principles.",
+      "video": "https://www.youtube.com/watch?v=pTB0EiLXUC8",
+      "docs": "https://refactoring.guru/design-patterns",
+      "task": "Refactor a tangled if-else payment processor into a clean Strategy + Factory pattern implementation.",
+      "mini_project": "Build an extensible Elevator Control System applying SOLID principles and unit tests."
+    },
+    "Machine Learning": {
+      "theory": "Understand bias-variance tradeoff, cross-validation, Linear/Logistic Regression, Decision Trees, Gradient Boosting (XGBoost), and evaluation metrics.",
+      "video": "https://www.youtube.com/watch?v=i_LwzRVP7bg",
+      "docs": "https://scikit-learn.org/stable/user_guide.html",
+      "task": "Build an end-to-end Scikit-Learn Pipeline with ColumnTransformer, SMOTE, and ROC-AUC evaluation.",
+      "mini_project": "Create a Student Placement Package Predictor trained on campus academic & skill features."
+    },
+    "Pandas": {
+      "theory": "Master vectorized operations, GroupBy aggregations, multi-index merges, handling missing values, and memory optimization.",
+      "video": "https://www.youtube.com/watch?v=vmEHCJofslg",
+      "docs": "https://pandas.pydata.org/docs/",
+      "task": "Clean a messy 50,000-row campus placement CSV with missing dates, duplicate records, and currency formatting.",
+      "mini_project": "Generate an automated EDA summary notebook for Indian IT Hiring Trends."
+    },
+    "Power BI": {
+      "theory": "Learn Star Schema data modeling, Power Query M transformations, DAX measures (CALCULATE, SAMEPERIODLASTYEAR), and executive dashboard storytelling.",
+      "video": "https://www.youtube.com/watch?v=AGrl-H87pRU",
+      "docs": "https://learn.microsoft.com/en-us/power-bi/",
+      "task": "Build 5 DAX KPI measures (YoY Growth, Avg Package, Conversion Rate) on a clean Star Schema model.",
+      "mini_project": "Create an interactive Campus Placement Funnel & Recruiter Analytics Dashboard."
+    },
+    "Apache Kafka": {
+      "theory": "Understand topics, partitions, consumer groups, offset commits, replication factor, and at-least-once vs idempotent delivery.",
+      "video": "https://www.youtube.com/watch?v=B5j3uNBH8X4",
+      "docs": "https://kafka.apache.org/documentation/",
+      "task": "Design a multi-partition Kafka topic strategy for an e-commerce order & notification pipeline.",
+      "mini_project": "Run Kafka locally via Docker Compose with a Python producer and consumer group."
+    },
+    "CI/CD": {
+      "theory": "Master automated lint, unit test, build caching, Docker image tagging, and zero-downtime deployment workflows in GitHub Actions.",
+      "video": "https://www.youtube.com/watch?v=R8_veQiYBjI",
+      "docs": "https://docs.github.com/en/actions",
+      "task": "Write a GitHub Actions workflow that runs TypeScript check, pytest, and builds a Docker image on PRs.",
+      "mini_project": "Automate full-stack deployment pipeline with staging & production environment protection."
+    }
+  },
+  "resources_by_category": {
+    "Languages": {
+      "video": "https://www.youtube.com/watch?v=zOjov-2OZ0E",
+      "docs": "https://devdocs.io/",
+      "mini_project": "Build a typed CLI utility with comprehensive unit tests and clean error handling."
+    },
+    "Frontend": {
+      "video": "https://www.youtube.com/watch?v=bMknfKXIFA8",
+      "docs": "https://developer.mozilla.org/en-US/docs/Learn",
+      "mini_project": "Build a responsive, accessible dashboard component with keyboard navigation and zero layout shift."
+    },
+    "Backend": {
+      "video": "https://www.youtube.com/watch?v=Oe421EPjeBE",
+      "docs": "https://roadmap.sh/backend",
+      "mini_project": "Build a paginated, rate-limited REST API with Pydantic/Zod validation and structured logging."
+    },
+    "Databases": {
+      "video": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+      "docs": "https://www.postgresql.org/docs/",
+      "mini_project": "Design an indexed relational schema, write 10 analytical queries, and benchmark with EXPLAIN ANALYZE."
+    },
+    "Cloud & DevOps": {
+      "video": "https://www.youtube.com/watch?v=3c-iBn73dDE",
+      "docs": "https://docs.docker.com/",
+      "mini_project": "Containerize a multi-service app with healthchecks, environment config, and automated CI checks."
+    },
+    "CS Fundamentals": {
+      "video": "https://www.youtube.com/watch?v=8hly31xKli0",
+      "docs": "https://cp-algorithms.com/",
+      "mini_project": "Solve 5 timed DSA problems and write a concise tradeoff analysis for one core CS system."
+    },
+    "Data & AI": {
+      "video": "https://www.youtube.com/watch?v=r-uOLxNrNk8",
+      "docs": "https://scikit-learn.org/stable/",
+      "mini_project": "Clean a real dataset, train a baseline model or build an executive KPI view, and document insights."
+    },
+    "Testing & QA": {
+      "video": "https://www.youtube.com/watch?v=8npqN8b2x_Y",
+      "docs": "https://playwright.dev/docs/intro",
+      "mini_project": "Write an automated API + UI end-to-end test suite with failure screenshots and CI integration."
+    },
+    "Mobile": {
+      "video": "https://www.youtube.com/watch?v=0-S5a0eXPoc",
+      "docs": "https://reactnative.dev/docs/getting-started",
+      "mini_project": "Build an offline-ready mobile screen with local caching and smooth list scrolling."
+    },
+    "Security": {
+      "video": "https://www.youtube.com/watch?v=rWHvp7rUka8",
+      "docs": "https://owasp.org/www-project-top-ten/",
+      "mini_project": "Audit an existing API for OWASP Top 10 risks and add rate limiting, RBAC, and secure headers."
+    },
+    "Soft & Process": {
+      "video": "https://www.youtube.com/watch?v=1t1LG5g3C4g",
+      "docs": "https://www.techinterviewhandbook.org/",
+      "mini_project": "Draft 5 STAR-method behavioral stories and complete a timed 30-minute mock interview."
+    }
+  }
+}

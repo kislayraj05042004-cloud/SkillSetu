@@ -1,0 +1,6 @@
+{
+  "name": "SkillSetu",
+  "description": "Skill-Gap Analysis and Placement Preparation Platform for Indian college students and campus placement cells.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

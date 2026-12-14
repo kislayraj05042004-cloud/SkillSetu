@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-skillsetu}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skillsetu_dev_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-skillsetu}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-skillsetu}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-skillsetu}:${POSTGRES_PASSWORD:-skillsetu_dev_change_me}@postgres:5432/${POSTGRES_DB:-skillsetu}
+      SYNC_DATABASE_URL: postgresql://${POSTGRES_USER:-skillsetu}:${POSTGRES_PASSWORD:-skillsetu_dev_change_me}@postgres:5432/${POSTGRES_DB:-skillsetu}
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+      REFRESH_SECRET_KEY: ${REFRESH_SECRET_KEY:?Set REFRESH_SECRET_KEY in .env}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:80}
+    ports:
+      - "8000:8000"
+    volumes:
+      - upload_data:/app/uploads
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      args:
+        VITE_API_URL: ""
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  pg_data:
+  upload_data:

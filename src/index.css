@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-sand: #FFF6E9;
+    --forest-black: #0B211A;
+    --electric-lime: #D6FF3F;
+    --sunset-orange: #FF7A29;
+    --soft-violet: #7C5CFF;
+    --card-surface: #FFFFFF;
+    --text-heading: #0B211A;
+    --text-body: #5A5A4A;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FFF6E9;
+    color: #5A5A4A;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Clash Display', 'Sora', sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  :focus-visible {
+    outline: 3px solid #D6FF3F;
+    outline-offset: 2px;
+  }
+}
+
+/* Neo-Brutalist Premium Card */
+.nb-card {
+  background-color: #FFFFFF;
+  border: 2px solid #0B211A;
+  border-radius: 20px;
+  box-shadow: 6px 6px 0px #0B211A;
+}
+
+.nb-card-lift {
+  background-color: #FFFFFF;
+  border: 2px solid #0B211A;
+  border-radius: 20px;
+  box-shadow: 6px 6px 0px #0B211A;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.nb-card-lift:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0px #0B211A;
+}
+
+/* Legacy class alias for clean backward safety */
+.ss-card {
+  background-color: #FFFFFF;
+  border: 2px solid #0B211A;
+  border-radius: 20px;
+  box-shadow: 6px 6px 0px #0B211A;
+}
+
+.ss-card-lift {
+  background-color: #FFFFFF;
+  border: 2px solid #0B211A;
+  border-radius: 20px;
+  box-shadow: 6px 6px 0px #0B211A;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ss-card-lift:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0px #0B211A;
+}
+
+.nb-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  will-change: transform;
+}
+
+.nb-btn:hover:not(:disabled) {
+  transform: scale(1.03);
+}
+
+.nb-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Infinite GPU-composited marquee strip (transform only) */
+@keyframes nb-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: nb-marquee 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Gentle CSS float fallback when WebGL is disabled or mobile */
+@keyframes nb-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(2deg);
+  }
+}
+
+.animate-float-slow {
+  animation: nb-float-slow 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-card-lift,
+  .nb-card-lift:hover,
+  .ss-card-lift,
+  .ss-card-lift:hover,
+  .nb-btn,
+  .nb-btn:hover,
+  .nb-btn:active {
+    transition: none;
+    transform: none;
+  }
+
+  .animate-marquee,
+  .animate-float-slow {
+    animation: none;
+  }
+}
