@@ -49,7 +49,7 @@ export function AdminDashboardPage() {
           403 Forbidden
         </Badge>
         <h2 className="font-heading text-xl font-bold text-[#0B211A]">Placement Officer Access Only</h2>
-        <p className="text-sm text-[#5A5A4A] mt-2">
+        <p className="text-sm text-[#3A3A3A] mt-2">
           Your current student account cannot access Placement Cell administrative APIs.
         </p>
       </Card>
@@ -188,14 +188,14 @@ export function AdminDashboardPage() {
       {analytics && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <Card lift className="p-5">
-            <p className="text-xs font-semibold text-[#5A5A4A]">Total Enrolled Students</p>
+            <p className="text-xs font-semibold text-[#3A3A3A]">Total Enrolled Students</p>
             <CountUpNumber
               value={analytics.total_students}
               className="font-heading text-3xl font-bold text-[#0B211A] mt-1 block"
             />
           </Card>
           <Card lift className="p-5">
-            <p className="text-xs font-semibold text-[#5A5A4A]">Average JD Match %</p>
+            <p className="text-xs font-semibold text-[#3A3A3A]">Average JD Match %</p>
             <CountUpNumber
               value={analytics.avg_match_percent}
               suffix="%"
@@ -211,8 +211,8 @@ export function AdminDashboardPage() {
             />
           </Card>
           <Card tone="forest" lift className="p-5">
-            <p className="text-xs font-semibold text-[#FFF6E9]/75">Top Missing Skill in Batch</p>
-            <p className="font-heading text-xl font-bold text-[#FF7A29] mt-2 truncate">
+            <p className="text-xs font-semibold text-white/90">Top Missing Skill in Batch</p>
+            <p className="font-heading text-xl font-bold text-[#D6FF3F] mt-2 truncate">
               {analytics.top_skill_gaps?.[0]?.skill || 'Low-Level Design'}
             </p>
           </Card>
@@ -228,7 +228,7 @@ export function AdminDashboardPage() {
               <div key={g.skill} className="space-y-1">
                 <div className="flex justify-between text-xs">
                   <span className="font-bold text-[#0B211A]">{g.skill}</span>
-                  <span className="font-mono text-[#5A5A4A] tabular-nums">{g.count} students</span>
+                  <span className="font-mono text-[#3A3A3A] tabular-nums">{g.count} students</span>
                 </div>
                 <div className="h-2.5 rounded-full bg-[#FFF6E9] border border-[#0B211A] overflow-hidden">
                   <div
@@ -352,7 +352,7 @@ export function AdminDashboardPage() {
             Manage Students ({students.length})
           </h2>
           <div className="relative w-64">
-            <Search className="w-4 h-4 text-[#5A5A4A] absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-[#3A3A3A] absolute left-3 top-2.5" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -365,7 +365,7 @@ export function AdminDashboardPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead>
-              <tr className="border-b-2 border-[#0B211A] text-xs text-[#5A5A4A]">
+              <tr className="border-b-2 border-[#0B211A] text-xs text-[#3A3A3A]">
                 <th className="py-2 pr-4">Student</th>
                 <th className="py-2 pr-4">College &amp; Branch</th>
                 <th className="py-2 pr-4 text-right">CGPA</th>
@@ -378,7 +378,7 @@ export function AdminDashboardPage() {
                 <tr key={s.id} className="border-b border-[#0B211A]/15 hover:bg-[#FFF6E9]">
                   <td className="py-3 pr-4">
                     <p className="font-bold text-[#0B211A]">{s.full_name}</p>
-                    <p className="text-xs text-[#5A5A4A]">{s.email}</p>
+                    <p className="text-xs text-[#3A3A3A]">{s.email}</p>
                   </td>
                   <td className="py-3 pr-4 text-xs text-[#0B211A]">
                     {s.college} · {s.branch} ({s.graduation_year})
@@ -389,7 +389,7 @@ export function AdminDashboardPage() {
                   <td className="py-3 pr-4 text-right font-mono text-xs font-bold tabular-nums text-[#0B211A]">
                     Lv.{s.level} · {s.xp} XP
                   </td>
-                  <td className="py-3 text-xs text-[#5A5A4A] max-w-xs truncate">
+                  <td className="py-3 text-xs text-[#3A3A3A] max-w-xs truncate">
                     {(s.skills || []).join(', ')}
                   </td>
                 </tr>

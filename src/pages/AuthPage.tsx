@@ -1,12 +1,19 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, KeyRound, MailCheck, ShieldCheck, Sparkles, TrendingUp } from 'lucide-react';
+import { ArrowLeft, KeyRound, Loader2, MailCheck, ShieldCheck, Sparkles, TrendingUp } from 'lucide-react';
 import { Badge, Button, Card } from '../components/ui/Primitives';
 import { apiRequest } from '../services/api';
+import { createDemoUserProfile } from '../services/demoMode';
 import { useAppStore } from '../store/useAppStore';
 import type { UserProfile } from '../types';
 
 type AuthMode = 'login' | 'register' | 'forgot' | 'reset';
+
+function isFetchFailure(err: unknown): boolean {
+  if (err instanceof TypeError) return true;
+  const msg = err instanceof Error ? err.message : String(err || '');
+  return /failed to fetch|networkerror|load failed|network request failed/i.test(msg);
+}
 
 export function AuthPage() {
   const { setActiveView, setAuthenticatedUser } = useAppStore();
@@ -30,7 +37,28 @@ export function AuthPage() {
   const [resetToken, setResetToken] = useState('');
   const [newPassword, setNewPassword] = useState('');
 
+  const switchToDemoSession = (
+    demoEmail: string,
+    toastMsg: string,
+    extras?: {
+      full_name?: string;
+      college?: string;
+      branch?: string;
+      graduation_year?: number;
+      cgpa?: number;
+      role?: 'STUDENT' | 'PLACEMENT_OFFICER';
+    }
+  ) => {
+    const demoUser = createDemoUserProfile({ email: demoEmail, ...extras });
+    setNotice(toastMsg);
+    setAuthenticatedUser(demoUser, 'demo-local-token', {
+      demoMode: true,
+      demoToast: toastMsg,
+    });
+  };
+
   const handleLogin = async (loginEmail = email, loginPass = password) => {
+    if (loading) return;
     setError(null);
     setNotice(null);
     setLoading(true);
@@ -39,9 +67,21 @@ export function AuthPage() {
         method: 'POST',
         body: JSON.stringify({ email: loginEmail, password: loginPass }),
       });
-      setAuthenticatedUser(res.data.user, res.data.access_token);
+      const usedDemo = Boolean(res.isDemo);
+      setAuthenticatedUser(res.data.user, res.data.access_token, {
+        demoMode: usedDemo,
+        demoToast: usedDemo ? 'Server not reachable. Switched to Demo Mode.' : null,
+      });
     } catch (err: any) {
-      setError(err.message || 'Sign in failed');
+      console.error('[AuthPage] Login error:', err);
+      if (isFetchFailure(err)) {
+        switchToDemoSession(
+          loginEmail || 'student@demo.com',
+          'Server not reachable. Switched to Demo Mode.'
+        );
+      } else {
+        setError(err?.message || 'Sign in failed. Please check your credentials.');
+      }
     } finally {
       setLoading(false);
     }
@@ -49,6 +89,7 @@ export function AuthPage() {
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     setError(null);
     setNotice(null);
     setLoading(true);
@@ -69,25 +110,47 @@ export function AuthPage() {
           }),
         }
       );
-      setVerifyToken(res.data.verification_token);
-      setNotice('Account created! Click "Verify Email Now" below or jump straight into your workspace.');
-      setAuthenticatedUser(res.data.user, res.data.access_token);
+      const usedDemo = Boolean(res.isDemo);
+      if (!usedDemo && res.data.verification_token) {
+        setVerifyToken(res.data.verification_token);
+      }
+      const msg = usedDemo
+        ? 'Demo Mode: Account created locally'
+        : 'Account created! Welcome to SkillSetu.';
+      setNotice(msg);
+      setAuthenticatedUser(res.data.user, res.data.access_token, {
+        demoMode: usedDemo,
+        demoToast: usedDemo ? 'Demo Mode: Account created locally' : null,
+      });
     } catch (err: any) {
-      setError(err.message || 'Registration failed');
+      console.error('[AuthPage] Registration error:', err);
+      if (isFetchFailure(err)) {
+        switchToDemoSession(email, 'Demo Mode: Account created locally', {
+          full_name: fullName,
+          college,
+          branch,
+          graduation_year: gradYear,
+          cgpa,
+          role,
+        });
+      } else {
+        setError(err?.message || 'Registration failed. Please check your details.');
+      }
     } finally {
       setLoading(false);
     }
   };
 
   const handleVerifyEmail = async () => {
-    if (!verifyToken) return;
+    if (!verifyToken || loading) return;
     setLoading(true);
     try {
       await apiRequest(`/auth/verify-email/${verifyToken}`, { method: 'POST' });
       setNotice('Email verified successfully!');
       setVerifyToken(null);
     } catch (err: any) {
-      setError(err.message);
+      console.error('[AuthPage] Email verify error:', err);
+      setError(isFetchFailure(err) ? 'Server not reachable. Switched to Demo Mode.' : err.message);
     } finally {
       setLoading(false);
     }
@@ -95,6 +158,7 @@ export function AuthPage() {
 
   const handleForgot = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     setError(null);
     setLoading(true);
     try {
@@ -110,7 +174,14 @@ export function AuthPage() {
       }
       setMode('reset');
     } catch (err: any) {
-      setError(err.message);
+      console.error('[AuthPage] Forgot password error:', err);
+      if (isFetchFailure(err)) {
+        setResetToken('DEMO-RESET-15MIN');
+        setNotice('Server not reachable. Generated local Demo Mode reset token.');
+        setMode('reset');
+      } else {
+        setError(err.message);
+      }
     } finally {
       setLoading(false);
     }
@@ -118,6 +189,7 @@ export function AuthPage() {
 
   const handleReset = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     setError(null);
     setLoading(true);
     try {
@@ -128,7 +200,13 @@ export function AuthPage() {
       setNotice('Password updated! You can now sign in with your new password.');
       setMode('login');
     } catch (err: any) {
-      setError(err.message);
+      console.error('[AuthPage] Reset password error:', err);
+      if (isFetchFailure(err)) {
+        setNotice('Server not reachable. Switched to Demo Mode—sign in with any password.');
+        setMode('login');
+      } else {
+        setError(err.message);
+      }
     } finally {
       setLoading(false);
     }
@@ -141,7 +219,7 @@ export function AuthPage() {
         <div className="max-w-md w-full mx-auto">
           <button
             onClick={() => setActiveView('landing')}
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#0B211A] hover:text-[#FF7A29] mb-6 cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#0B211A] hover:underline mb-6 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to SkillSetu home
@@ -171,6 +249,7 @@ export function AuthPage() {
               {(mode === 'login' || mode === 'register') && (
                 <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#FFF6E9] border-2 border-[#0B211A] mb-6">
                   <button
+                    type="button"
                     onClick={() => {
                       setMode('login');
                       setError(null);
@@ -182,6 +261,7 @@ export function AuthPage() {
                     Sign In
                   </button>
                   <button
+                    type="button"
                     onClick={() => {
                       setMode('register');
                       setError(null);
@@ -228,7 +308,7 @@ export function AuthPage() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="kislay@nit.edu.in"
+                      placeholder="student@demo.com"
                       className="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#0B211A] bg-white text-sm text-[#0B211A]"
                     />
                   </div>
@@ -239,7 +319,7 @@ export function AuthPage() {
                       <button
                         type="button"
                         onClick={() => setMode('forgot')}
-                        className="text-xs font-bold text-[#0B211A] hover:text-[#FF7A29] underline cursor-pointer"
+                        className="text-xs font-bold text-[#0B211A] hover:underline underline cursor-pointer"
                       >
                         Forgot password?
                       </button>
@@ -255,29 +335,36 @@ export function AuthPage() {
                   </div>
 
                   <Button type="submit" variant="primary" size="lg" disabled={loading} className="w-full">
-                    {loading ? 'Signing in...' : 'Sign In to Workspace'}
+                    {loading ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        Signing in...
+                      </>
+                    ) : (
+                      'Sign In to Workspace'
+                    )}
                   </Button>
 
                   <div className="pt-4 mt-4 border-t-2 border-[#0B211A]/15 space-y-2.5">
-                    <p className="text-xs font-bold text-[#5A5A4A]">Instant Preview Accounts</p>
+                    <p className="text-xs font-bold text-[#3A3A3A]">Instant Preview Accounts</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <button
                         type="button"
                         disabled={loading}
-                        onClick={() => handleLogin('kislay@nit.edu.in', 'Student@2026')}
-                        className="nb-btn px-3 py-2.5 rounded-xl bg-[#D6FF3F] border-2 border-[#0B211A] shadow-[3px_3px_0px_#0B211A] text-[#0B211A] text-xs font-bold text-left cursor-pointer"
+                        onClick={() => handleLogin('student@demo.com', 'Demo1234')}
+                        className="nb-btn px-3 py-2.5 rounded-xl bg-[#D6FF3F] border-2 border-[#0B211A] shadow-[3px_3px_0px_#0B211A] text-[#0B211A] text-xs font-bold text-left cursor-pointer disabled:opacity-60"
                       >
                         <span className="block">Student Demo</span>
-                        <span className="text-[11px] font-medium opacity-80">Kislay Raj · NIT</span>
+                        <span className="text-[11px] font-medium text-[#0B211A]">student@demo.com</span>
                       </button>
                       <button
                         type="button"
                         disabled={loading}
                         onClick={() => handleLogin('tpo@nit.edu.in', 'Officer@2026')}
-                        className="nb-btn px-3 py-2.5 rounded-xl bg-[#FFF6E9] border-2 border-[#0B211A] shadow-[3px_3px_0px_#0B211A] text-[#0B211A] text-xs font-bold text-left cursor-pointer"
+                        className="nb-btn px-3 py-2.5 rounded-xl bg-[#FFF6E9] border-2 border-[#0B211A] shadow-[3px_3px_0px_#0B211A] text-[#0B211A] text-xs font-bold text-left cursor-pointer disabled:opacity-60"
                       >
                         <span className="block">Placement Officer</span>
-                        <span className="text-[11px] font-medium opacity-80">Dr. Arvind Mehta</span>
+                        <span className="text-[11px] font-medium text-[#3A3A3A]">Dr. Arvind Mehta</span>
                       </button>
                     </div>
                   </div>
@@ -386,14 +473,21 @@ export function AuthPage() {
                   </div>
 
                   <Button type="submit" variant="lime" size="lg" disabled={loading} className="w-full mt-2">
-                    {loading ? 'Creating account...' : 'Create Account'}
+                    {loading ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        Creating account...
+                      </>
+                    ) : (
+                      'Create Account'
+                    )}
                   </Button>
                 </form>
               )}
 
               {mode === 'forgot' && (
                 <form onSubmit={handleForgot} className="space-y-4">
-                  <p className="text-xs text-[#5A5A4A]">
+                  <p className="text-xs text-[#3A3A3A]">
                     Enter your registered email to receive a 15-minute password reset token.
                   </p>
                   <input
@@ -401,17 +495,17 @@ export function AuthPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="kislay@nit.edu.in"
+                    placeholder="student@demo.com"
                     className="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#0B211A] bg-white text-sm text-[#0B211A]"
                   />
                   <Button type="submit" variant="primary" size="lg" disabled={loading} className="w-full">
-                    <MailCheck className="w-4 h-4" />
-                    Send Reset Token
+                    {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <MailCheck className="w-4 h-4" />}
+                    {loading ? 'Generating token...' : 'Send Reset Token'}
                   </Button>
                   <button
                     type="button"
                     onClick={() => setMode('login')}
-                    className="w-full text-xs font-bold text-[#5A5A4A] hover:text-[#0B211A] cursor-pointer"
+                    className="w-full text-xs font-bold text-[#3A3A3A] hover:text-[#0B211A] cursor-pointer"
                   >
                     Back to Sign In
                   </button>
@@ -443,13 +537,13 @@ export function AuthPage() {
                     />
                   </div>
                   <Button type="submit" variant="lime" size="lg" disabled={loading} className="w-full">
-                    <KeyRound className="w-4 h-4" />
-                    Update Password
+                    {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}
+                    {loading ? 'Updating...' : 'Update Password'}
                   </Button>
                 </form>
               )}
 
-              <div className="mt-6 pt-4 border-t-2 border-[#0B211A]/15 flex items-center gap-2 text-[11px] text-[#5A5A4A] font-medium">
+              <div className="mt-6 pt-4 border-t-2 border-[#0B211A]/15 flex items-center gap-2 text-[11px] text-[#3A3A3A] font-medium">
                 <ShieldCheck className="w-4 h-4 text-[#0B211A] shrink-0" />
                 <span>Bcrypt-12 hashing · HttpOnly Secure refresh cookies · RBAC enforced</span>
               </div>
@@ -459,25 +553,24 @@ export function AuthPage() {
       </div>
 
       {/* Right Animated Visual Panel (Hidden on mobile < lg) */}
-      <div className="hidden lg:flex lg:col-span-6 bg-[#0B211A] text-[#FFF6E9] p-12 flex-col justify-between relative overflow-hidden border-l-2 border-[#0B211A]">
+      <div className="hidden lg:flex lg:col-span-6 bg-[#0B211A] text-white p-12 flex-col justify-between relative overflow-hidden border-l-2 border-[#0B211A]">
         <div className="space-y-4 max-w-lg relative z-10">
           <Badge tone="lime">
             <Sparkles className="w-3.5 h-3.5" />
             Golden Hour Placement Prep
           </Badge>
-          <h2 className="font-heading text-4xl font-bold leading-tight text-[#FFF6E9]">
+          <h2 className="font-heading text-4xl font-bold leading-tight text-white">
             From campus syllabus to{' '}
             <span className="inline-block bg-[#D6FF3F] text-[#0B211A] px-2.5 py-0.5 rounded-lg">
               92% JD Match
             </span>{' '}
             in 8 focused weeks.
           </h2>
-          <p className="text-sm text-[#FFF6E9]/80 leading-relaxed">
+          <p className="text-sm text-white/90 leading-relaxed">
             Built for Indian B.Tech, BCA, MCA, and B.Sc students aiming for TCS Digital, Flipkart SDE-1, Razorpay, Zeta, and Amazon OA.
           </p>
         </div>
 
-        {/* Animated Preview Card Stack */}
         <motion.div
           animate={{ y: [0, -8, 0] }}
           transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
@@ -497,7 +590,7 @@ export function AuthPage() {
                 />
                 <div>
                   <p className="text-sm font-bold text-[#0B211A]">Kislay Raj · NIT Trichy</p>
-                  <p className="text-xs text-[#5A5A4A]">Target: Flipkart SDE-1</p>
+                  <p className="text-xs text-[#3A3A3A]">Target: Flipkart SDE-1</p>
                 </div>
               </div>
               <Badge tone="orange">
@@ -517,12 +610,9 @@ export function AuthPage() {
             { k: '524', v: 'Skill Ontology' },
             { k: '210+', v: 'Mock Q&As' },
           ].map((s) => (
-            <div
-              key={s.v}
-              className="p-4 rounded-2xl bg-white/10 border-2 border-[#D6FF3F]/30"
-            >
+            <div key={s.v} className="p-4 rounded-2xl bg-white/10 border-2 border-[#D6FF3F]/30">
               <div className="font-heading text-2xl font-bold text-[#D6FF3F]">{s.k}</div>
-              <div className="text-xs text-[#FFF6E9]/80">{s.v}</div>
+              <div className="text-xs text-white/90">{s.v}</div>
             </div>
           ))}
         </div>

@@ -80,7 +80,7 @@ export const SkillDistributionDonut = React.memo(function SkillDistributionDonut
 
   return (
     <ErrorBoundary
-      fallback={<p className="text-xs text-[#5A5A4A]">Unable to render skill distribution chart.</p>}
+      fallback={<p className="text-xs text-[#3A3A3A]">Unable to render skill distribution chart.</p>}
     >
       <div className="flex flex-col sm:flex-row items-center gap-6">
         <div
@@ -128,7 +128,7 @@ export const SkillDistributionDonut = React.memo(function SkillDistributionDonut
               value={matched + partial + missing}
               className="font-heading text-2xl font-bold text-[#0B211A]"
             />
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5A5A4A]">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#3A3A3A]">
               JD Skills
             </span>
           </div>
@@ -169,7 +169,7 @@ export const CategoryBarChart = React.memo(function CategoryBarChart({
 }) {
   if (!categories || categories.length === 0) {
     return (
-      <p className="text-sm text-[#5A5A4A]">
+      <p className="text-sm text-[#3A3A3A]">
         Analyze a job description to inspect your category-by-category coverage.
       </p>
     );
@@ -179,7 +179,7 @@ export const CategoryBarChart = React.memo(function CategoryBarChart({
 
   return (
     <ErrorBoundary
-      fallback={<p className="text-xs text-[#5A5A4A]">Unable to render category bars.</p>}
+      fallback={<p className="text-xs text-[#3A3A3A]">Unable to render category bars.</p>}
     >
       <div className="space-y-3.5">
         {categories.map((cat, idx) => {
@@ -188,7 +188,7 @@ export const CategoryBarChart = React.memo(function CategoryBarChart({
             <div key={cat.category} className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-[#0B211A] truncate pr-2">{cat.category}</span>
-                <span className="font-mono font-semibold tabular-nums text-[#5A5A4A] shrink-0">
+                <span className="font-mono font-semibold tabular-nums text-[#3A3A3A] shrink-0">
                   {cat.matched}/{cat.required} ({cat.percent}%)
                 </span>
               </div>

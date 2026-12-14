@@ -9,7 +9,11 @@
     --soft-violet: #7C5CFF;
     --card-surface: #FFFFFF;
     --text-heading: #0B211A;
-    --text-body: #5A5A4A;
+    --text-body: #3A3A3A;
+  }
+
+  * {
+    -webkit-text-fill-color: inherit;
   }
 
   html {
@@ -18,8 +22,8 @@
 
   body {
     font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #FFF6E9;
-    color: #5A5A4A;
+    background: #FFF6E9;
+    color: #0B211A;
     overflow-x: hidden;
   }
 
@@ -38,60 +42,62 @@
   }
 }
 
-/* Neo-Brutalist Premium Card */
-.nb-card {
-  background-color: #FFFFFF;
-  border: 2px solid #0B211A;
-  border-radius: 20px;
-  box-shadow: 6px 6px 0px #0B211A;
-}
+@layer components {
+  /* Neo-Brutalist Premium Card */
+  .nb-card {
+    background-color: #FFFFFF;
+    border: 2px solid #0B211A;
+    border-radius: 20px;
+    box-shadow: 6px 6px 0px #0B211A;
+  }
 
-.nb-card-lift {
-  background-color: #FFFFFF;
-  border: 2px solid #0B211A;
-  border-radius: 20px;
-  box-shadow: 6px 6px 0px #0B211A;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
-}
+  .nb-card-lift {
+    background-color: #FFFFFF;
+    border: 2px solid #0B211A;
+    border-radius: 20px;
+    box-shadow: 6px 6px 0px #0B211A;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
 
-.nb-card-lift:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 10px 10px 0px #0B211A;
-}
+  .nb-card-lift:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 10px 10px 0px #0B211A;
+  }
 
-/* Legacy class alias for clean backward safety */
-.ss-card {
-  background-color: #FFFFFF;
-  border: 2px solid #0B211A;
-  border-radius: 20px;
-  box-shadow: 6px 6px 0px #0B211A;
-}
+  /* Legacy class alias for clean backward safety */
+  .ss-card {
+    background-color: #FFFFFF;
+    border: 2px solid #0B211A;
+    border-radius: 20px;
+    box-shadow: 6px 6px 0px #0B211A;
+  }
 
-.ss-card-lift {
-  background-color: #FFFFFF;
-  border: 2px solid #0B211A;
-  border-radius: 20px;
-  box-shadow: 6px 6px 0px #0B211A;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
+  .ss-card-lift {
+    background-color: #FFFFFF;
+    border: 2px solid #0B211A;
+    border-radius: 20px;
+    box-shadow: 6px 6px 0px #0B211A;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
 
-.ss-card-lift:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 10px 10px 0px #0B211A;
-}
+  .ss-card-lift:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 10px 10px 0px #0B211A;
+  }
 
-.nb-btn {
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-  will-change: transform;
-}
+  .nb-btn {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    will-change: transform;
+  }
 
-.nb-btn:hover:not(:disabled) {
-  transform: scale(1.03);
-}
+  .nb-btn:hover:not(:disabled) {
+    transform: scale(1.03);
+  }
 
-.nb-btn:active:not(:disabled) {
-  transform: scale(0.98);
+  .nb-btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
 }
 
 .tabular-nums {

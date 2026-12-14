@@ -286,11 +286,11 @@ export function AssessmentPage() {
         <Card tone="forest" className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <Badge tone="lime">ASSESSMENT COMPLETED</Badge>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold tabular-nums text-[#FFF6E9]">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold tabular-nums text-white">
               Score: {submittedResult.score_percent}% · Batch Rank #{submittedResult.rank} of{' '}
               {submittedResult.total_participants}
             </h2>
-            <p className="text-xs text-[#FFF6E9]/80 tabular-nums font-mono">
+            <p className="text-xs text-white/90 tabular-nums font-mono">
               Time: {fmtTime(submittedResult.time_taken_seconds)} · Tab switches:{' '}
               {submittedResult.tab_switches} · Cert: {submittedResult.certificate_id}
             </p>
@@ -354,7 +354,7 @@ export function AssessmentPage() {
                   <div className="flex items-center gap-2">
                     <Badge tone="sand">Q{idx + 1}</Badge>
                     <span className="font-bold text-[#0B211A]">{q.topic}</span>
-                    <span className="text-[#5A5A4A]">· {q.difficulty}</span>
+                    <span className="text-[#3A3A3A]">· {q.difficulty}</span>
                   </div>
                   <Badge tone="lime">{q.companyTag}</Badge>
                 </div>
@@ -426,7 +426,7 @@ export function AssessmentPage() {
               </div>
               <h2 className="font-heading text-xl font-bold text-[#0B211A]">{currentProblem.title}</h2>
               <p className="text-sm text-[#0B211A] leading-relaxed">{currentProblem.description}</p>
-              <p className="text-xs font-mono text-[#5A5A4A]">
+              <p className="text-xs font-mono text-[#3A3A3A]">
                 Constraints: {currentProblem.constraints}
               </p>
             </div>
@@ -452,7 +452,7 @@ export function AssessmentPage() {
                     key={lang}
                     onClick={() => setLanguage(lang)}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase cursor-pointer transition-colors ${
-                      language === lang ? 'bg-[#D6FF3F] text-[#0B211A]' : 'text-[#FFF6E9]/80 hover:text-white'
+                      language === lang ? 'bg-[#D6FF3F] text-[#0B211A]' : 'text-white/90 hover:text-white'
                     }`}
                   >
                     {lang === 'cpp' ? 'C++' : lang}
@@ -521,7 +521,7 @@ export function AssessmentPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead>
-                <tr className="border-b-2 border-[#0B211A] text-xs text-[#5A5A4A]">
+                <tr className="border-b-2 border-[#0B211A] text-xs text-[#3A3A3A]">
                   <th className="py-2 pr-4">Mode &amp; Pattern</th>
                   <th className="py-2 pr-4 text-right">Score</th>
                   <th className="py-2 pr-4 text-right">Duration</th>
@@ -538,10 +538,10 @@ export function AssessmentPage() {
                     <td className="py-2.5 pr-4 text-right font-mono font-bold tabular-nums text-[#0B211A]">
                       {h.score_percent}%
                     </td>
-                    <td className="py-2.5 pr-4 text-right font-mono text-xs tabular-nums text-[#5A5A4A]">
+                    <td className="py-2.5 pr-4 text-right font-mono text-xs tabular-nums text-[#3A3A3A]">
                       {fmtTime(h.time_taken_seconds)}
                     </td>
-                    <td className="py-2.5 pr-4 font-mono text-xs text-[#5A5A4A]">
+                    <td className="py-2.5 pr-4 font-mono text-xs text-[#3A3A3A]">
                       {h.certificate_id}
                     </td>
                     <td className="py-2.5 text-right">
@@ -557,7 +557,7 @@ export function AssessmentPage() {
                             rank: 1,
                           })
                         }
-                        className="text-xs font-bold text-[#0B211A] hover:text-[#FF7A29] underline cursor-pointer"
+                        className="text-xs font-bold text-[#0B211A] hover:underline underline cursor-pointer"
                       >
                         PDF
                       </button>

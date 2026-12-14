@@ -22,9 +22,19 @@ app = FastAPI(
 app.state.limiter = limiter
 app.add_middleware(SlowAPIMiddleware)
 
+is_dev = settings.APP_ENV != "production"
+exact_origins = [o for o in settings.cors_origins if "*" not in o]
+has_wildcard = "*" in settings.cors_origins
+wildcard_regex = (
+    r".*"
+    if (is_dev or has_wildcard)
+    else r"^https://([a-zA-Z0-9-]+\.)*aistudio\.google\.com$"
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins,
+    allow_origins=["*"] if (is_dev or has_wildcard) else exact_origins,
+    allow_origin_regex=wildcard_regex,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "X-Requested-With"],

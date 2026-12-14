@@ -54,7 +54,7 @@ export default function App() {
             S
           </div>
           <div className="font-heading text-2xl font-bold text-[#0B211A]">SkillSetu</div>
-          <p className="text-xs font-medium text-[#5A5A4A]">Warming up your placement workspace...</p>
+          <p className="text-xs font-medium text-[#3A3A3A]">Warming up your placement workspace...</p>
         </div>
       </div>
     );

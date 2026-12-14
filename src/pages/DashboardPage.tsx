@@ -8,7 +8,6 @@ import {
   Flame,
   MessageSquareText,
   ShieldAlert,
-  Sparkles,
   Target,
   Trophy,
 } from 'lucide-react';
@@ -18,7 +17,7 @@ import { apiRequest } from '../services/api';
 import { useAppStore } from '../store/useAppStore';
 
 export function DashboardPage() {
-  const { user, latestAnalysis, roadmap, setActiveView } = useAppStore();
+  const { user, demoMode, demoToast, setDemoToast, latestAnalysis, roadmap, setActiveView } = useAppStore();
   const [recentRank, setRecentRank] = useState<{ score: number; count: number } | null>(null);
   const [loadingStats, setLoadingStats] = useState(true);
 
@@ -62,38 +61,58 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
+      {demoToast && (
+        <Card tone="lime" className="px-4 py-3 flex items-center justify-between gap-3 text-xs font-bold text-[#0B211A]">
+          <span>{demoToast}</span>
+          <button
+            onClick={() => setDemoToast(null)}
+            className="underline cursor-pointer shrink-0"
+          >
+            Dismiss
+          </button>
+        </Card>
+      )}
+
       {/* Friendly Mentor Welcome Banner */}
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       >
-        <Card tone="forest" className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <Card tone="white" className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2.5 max-w-2xl">
-            {!user.is_verified && (
-              <Badge tone="orange" className="mb-1">
-                <ShieldAlert className="w-3.5 h-3.5" />
-                Verify your email in Profile Settings to unlock campus drives
-              </Badge>
-            )}
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#D6FF3F]">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="flex flex-wrap items-center gap-2">
+              {demoMode && (
+                <Badge tone="orange">Demo Mode - Connect Backend for Real Data</Badge>
+              )}
+              {!user.is_verified && (
+                <Badge tone="orange">
+                  <ShieldAlert className="w-3.5 h-3.5" />
+                  Verify your email in Profile Settings to unlock campus drives
+                </Badge>
+              )}
+            </div>
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B211A]">
+              <span
+                className="w-2.5 h-2.5 rounded-full bg-[#FF7A29] border border-[#0B211A] inline-block shrink-0"
+                aria-hidden="true"
+              />
               Daily Mentor Check-in
             </div>
-            <h1 className="font-heading text-2xl sm:text-3xl font-bold leading-tight text-[#FFF6E9]">
+            <h1 className="font-heading text-[28px] font-bold leading-tight text-[#0B211A]">
               Hey {firstName}, you&apos;re just{' '}
-              <span className="inline-block bg-[#D6FF3F] text-[#0B211A] px-2 py-0.5 rounded-lg border border-[#0B211A]">
+              <span className="inline-block bg-[#D6FF3F] text-[#0B211A] px-2 py-1 rounded border border-[#0B211A]">
                 {Math.max(1, missingCount)} skills
               </span>{' '}
               away from {targetRole}!
             </h1>
-            <p className="text-sm text-[#FFF6E9]/80">
+            <p className="text-sm text-[#3A3A3A] font-medium">
               {user.college} · {user.branch} · Batch {user.graduation_year} · CGPA {user.cgpa.toFixed(1)}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <Button variant="lime" onClick={() => setActiveView('analyzer')}>
+            <Button variant="primary" onClick={() => setActiveView('analyzer')}>
               Analyze New JD
               <ArrowRight className="w-4 h-4" />
             </Button>
@@ -117,7 +136,7 @@ export function DashboardPage() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="font-heading text-xl font-bold text-[#0B211A]">Target Role Readiness</h2>
-                <p className="text-xs text-[#5A5A4A] mt-0.5 font-medium">{targetRole}</p>
+                <p className="text-[14px] text-[#3A3A3A] mt-0.5 font-medium">{targetRole}</p>
               </div>
               <Badge tone="lime">{latestAnalysis?.readiness_badge || 'Almost There'}</Badge>
             </div>
@@ -126,23 +145,23 @@ export function DashboardPage() {
               <MatchScoreRing score={matchScore} size={144} label="JD Match" />
               <div className="space-y-3 text-sm flex-1 w-full">
                 <div className="flex justify-between items-center p-2.5 rounded-xl bg-[#FFF6E9] border border-[#0B211A]/15">
-                  <span className="text-[#5A5A4A] font-medium">Est. CTC Band</span>
+                  <span className="text-[#3A3A3A] font-medium">Est. CTC Band</span>
                   <span className="font-mono font-bold text-[#0B211A] tabular-nums">
                     {latestAnalysis?.salary_range_lpa || '18 - 34 LPA'}
                   </span>
                 </div>
                 <div className="flex justify-between items-center p-2.5 rounded-xl bg-[#FFF6E9] border border-[#0B211A]/15">
-                  <span className="text-[#5A5A4A] font-medium">Matched Skills</span>
+                  <span className="text-[#3A3A3A] font-medium">Matched Skills</span>
                   <CountUpNumber
                     value={latestAnalysis?.matched_skills.length ?? user.skills.length}
                     className="font-mono font-bold text-[#0B211A]"
                   />
                 </div>
                 <div className="flex justify-between items-center p-2.5 rounded-xl bg-[#FFF6E9] border border-[#0B211A]/15">
-                  <span className="text-[#5A5A4A] font-medium">Missing Priority</span>
+                  <span className="text-[#3A3A3A] font-medium">Missing Priority</span>
                   <CountUpNumber
                     value={missingCount}
-                    className="font-mono font-bold text-[#FF7A29]"
+                    className="font-mono font-bold text-[#0B211A]"
                   />
                 </div>
               </div>
@@ -168,10 +187,10 @@ export function DashboardPage() {
                 </span>
               </div>
               <div className="font-heading text-4xl font-bold text-[#0B211A] tabular-nums">
-                <CountUpNumber value={user.streak_days} suffix="d" />
+                <CountUpNumber value={user.streak_days} suffix="d" className="text-[#0B211A]" />
               </div>
-              <p className="text-xs text-[#0B211A]/85 font-semibold mt-1">
-                Level {user.level} · <CountUpNumber value={user.xp} suffix=" XP" />
+              <p className="text-xs text-[#0B211A] font-semibold mt-1">
+                Level {user.level} · <CountUpNumber value={user.xp} suffix=" XP" className="text-[#0B211A]" />
               </p>
             </div>
 
@@ -204,14 +223,14 @@ export function DashboardPage() {
                     >
                       <div className="min-w-0 pr-2">
                         <p className="text-sm font-semibold text-[#0B211A] truncate">{m.name}</p>
-                        <p className="text-[11px] text-[#5A5A4A] truncate">{m.category}</p>
+                        <p className="text-[11px] text-[#3A3A3A] truncate">{m.category}</p>
                       </div>
                       <Badge tone={m.priority === 'High' ? 'orange' : 'sand'}>{m.priority}</Badge>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-[#5A5A4A] leading-relaxed">
+                <p className="text-xs text-[#3A3A3A] leading-relaxed">
                   Zero gaps flagged on your last check! Try benchmarking against Amazon or Flipkart SDE-1.
                 </p>
               )}
@@ -235,7 +254,7 @@ export function DashboardPage() {
               <div className="flex items-center justify-between mb-3">
                 <div>
                   <h2 className="font-heading text-lg font-bold text-[#0B211A]">Active Learning Roadmap</h2>
-                  <p className="text-xs text-[#5A5A4A]">
+                  <p className="text-xs text-[#3A3A3A]">
                     {roadmap
                       ? `${roadmap.title} · ${completedTasks}/${totalTasks} days done (${roadmapPct}%)`
                       : 'Generate a 4, 8, or 12 week plan'}
@@ -243,7 +262,7 @@ export function DashboardPage() {
                 </div>
                 <button
                   onClick={() => setActiveView('roadmap')}
-                  className="text-xs font-bold text-[#0B211A] hover:text-[#FF7A29] inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-[#0B211A] hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
                   View all <Compass className="w-3.5 h-3.5" />
                 </button>
@@ -257,7 +276,7 @@ export function DashboardPage() {
                       className="p-3 rounded-xl border-2 border-[#0B211A]/20 bg-[#FFF6E9] flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
-                        <p className="text-[11px] font-semibold text-[#5A5A4A]">
+                        <p className="text-[11px] font-semibold text-[#3A3A3A]">
                           Week {t.week} · Day {t.day} · {t.skill}
                         </p>
                         <p className="text-sm font-bold text-[#0B211A] truncate">{t.topic}</p>
@@ -270,7 +289,7 @@ export function DashboardPage() {
                 </div>
               ) : (
                 <div className="p-6 rounded-2xl bg-[#FFF6E9] border-2 border-dashed border-[#0B211A]/30 text-center space-y-3">
-                  <p className="text-sm text-[#5A5A4A]">
+                  <p className="text-sm text-[#3A3A3A]">
                     No roadmap active yet. Let&apos;s turn your missing skills into daily 15-minute wins!
                   </p>
                   <Button variant="primary" size="sm" onClick={() => setActiveView('roadmap')}>
@@ -298,18 +317,18 @@ export function DashboardPage() {
 
               {recentRank ? (
                 <div className="p-4 rounded-2xl bg-[#FFF6E9] border-2 border-[#0B211A] space-y-1">
-                  <p className="text-xs font-semibold text-[#5A5A4A]">Latest Mock Assessment Score</p>
+                  <p className="text-xs font-semibold text-[#3A3A3A]">Latest Mock Assessment Score</p>
                   <CountUpNumber
                     value={recentRank.score}
                     suffix="%"
                     className="font-heading text-3xl font-bold text-[#0B211A]"
                   />
-                  <p className="text-xs text-[#5A5A4A]">
+                  <p className="text-xs text-[#3A3A3A]">
                     {recentRank.count} completed tests · Certificate ready
                   </p>
                 </div>
               ) : (
-                <p className="text-sm text-[#5A5A4A] leading-relaxed">
+                <p className="text-sm text-[#3A3A3A] leading-relaxed">
                   Take a 60-minute TCS NQT, Accenture, or Full DSA coding mock to benchmark your batch rank.
                 </p>
               )}
@@ -338,7 +357,7 @@ export function DashboardPage() {
               <div className="font-heading text-3xl font-bold text-[#0B211A] tabular-nums">
                 {checklistDone}/5
               </div>
-              <p className="text-xs text-[#5A5A4A] mt-1">Milestones checked before Day-1</p>
+              <p className="text-xs text-[#3A3A3A] mt-1">Milestones checked before Day-1</p>
 
               <div className="h-3 rounded-full bg-white border-2 border-[#0B211A] overflow-hidden mt-3">
                 <div

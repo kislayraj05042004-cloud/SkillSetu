@@ -48,24 +48,69 @@ app.use((req: Request, res: Response, next: NextFunction) => {
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader(
     'Content-Security-Policy',
-    "default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' ws: wss:;"
+    "default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://fonts.googleapis.com https://fonts.gstatic.com https://api.fontshare.com https://cdn.fontshare.com; img-src 'self' data: blob:; connect-src 'self' ws: wss: http://localhost:8000;"
   );
   next();
 });
 
-// Strict CORS Whitelist (Allow same-origin requests and whitelisted origins)
+const isDevEnv = process.env.NODE_ENV !== 'production' || process.env.APP_ENV === 'development';
+
+function isOriginAllowed(origin: string, hostOrigin: string): boolean {
+  if (isDevEnv || allowedOrigins.includes('*')) return true;
+  if (origin === hostOrigin || allowedOrigins.includes(origin)) return true;
+  if (/^https:\/\/([a-zA-Z0-9-]+\.)*aistudio\.google\.com$/i.test(origin)) return true;
+  if (/^https:\/\/([a-zA-Z0-9-]+\.)*run\.app$/i.test(origin)) return true;
+  if (/^http:\/\/localhost:(3000|5173)$/i.test(origin)) return true;
+  return false;
+}
+
+// Strict CORS in production, open in development preview
 app.use('/api', (req: Request, res: Response, next: NextFunction) => {
   const origin = req.headers.origin;
   const hostOrigin = req.headers.host ? `${req.protocol}://${req.headers.host}` : '';
-  if (origin && (allowedOrigins.includes(origin) || origin === hostOrigin)) {
+  if (origin && isOriginAllowed(origin, hostOrigin)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Access-Control-Allow-Credentials', 'true');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Authorization,Content-Type,X-Requested-With');
+  } else if (isDevEnv) {
+    res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Authorization,Content-Type,X-Requested-With');
   }
   if (req.method === 'OPTIONS') return res.sendStatus(204);
   next();
 });
+
+// Optional proxy when BACKEND_URL (e.g. http://localhost:8000 FastAPI) is explicitly configured
+if (process.env.BACKEND_URL) {
+  const backendBase = process.env.BACKEND_URL.replace(/\/$/, '');
+  app.use('/api', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const targetUrl = `${backendBase}${req.originalUrl}`;
+      const fwdHeaders: Record<string, string> = {};
+      if (req.headers.authorization) fwdHeaders['authorization'] = String(req.headers.authorization);
+      if (req.headers['content-type']) fwdHeaders['content-type'] = String(req.headers['content-type']);
+      if (req.headers.cookie) fwdHeaders['cookie'] = String(req.headers.cookie);
+
+      const hasBody = req.method !== 'GET' && req.method !== 'HEAD';
+      const upstream = await fetch(targetUrl, {
+        method: req.method,
+        headers: fwdHeaders,
+        body: hasBody ? JSON.stringify(req.body) : undefined,
+      });
+      const text = await upstream.text();
+      res.status(upstream.status);
+      upstream.headers.forEach((v, k) => {
+        if (['content-type', 'set-cookie'].includes(k.toLowerCase())) res.setHeader(k, v);
+      });
+      return res.send(text);
+    } catch {
+      // Fall back to built-in Express /api/v1 handlers if external BACKEND_URL is unreachable
+      return next();
+    }
+  });
+}
 
 // In-Memory Sliding Window Rate Limiter
 const rateBuckets = new Map<string, number[]>();

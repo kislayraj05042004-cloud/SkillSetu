@@ -46,22 +46,22 @@ export function SidebarLayout({ children }: { children: React.ReactNode }) {
   const levelProgress = Math.min(100, ((user.xp % 250) / 250) * 100);
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#0B211A] text-[#FFF6E9] p-5 w-[272px] border-r-2 border-[#0B211A]">
+    <div className="flex flex-col h-full bg-[#0B211A] text-white p-5 w-[272px] border-r-2 border-[#0B211A]">
       <div className="flex items-center justify-between mb-8">
         <button
           onClick={() => handleNav(isOfficerOrAdmin ? 'admin' : 'dashboard')}
           className="inline-flex items-center gap-2.5 text-left group"
         >
-          <span className="w-9 h-9 rounded-xl bg-[#D6FF3F] text-[#0B211A] border-2 border-[#FFF6E9] flex items-center justify-center font-heading font-bold text-lg shadow-[2px_2px_0px_#FF7A29]">
+          <span className="w-9 h-9 rounded-xl bg-[#D6FF3F] text-[#0B211A] border-2 border-white flex items-center justify-center font-heading font-bold text-lg shadow-[2px_2px_0px_#FF7A29]">
             S
           </span>
-          <span className="font-heading text-xl font-bold tracking-tight text-[#FFF6E9] whitespace-nowrap">
+          <span className="font-heading text-xl font-bold tracking-tight text-white whitespace-nowrap">
             SkillSetu
           </span>
         </button>
         <button
           onClick={() => setMobileOpen(false)}
-          className="lg:hidden p-1.5 rounded-lg text-[#FFF6E9]/80 hover:text-white"
+          className="lg:hidden p-1.5 rounded-lg text-white/90 hover:text-white"
           aria-label="Close navigation menu"
         >
           <X className="w-5 h-5" />
@@ -81,7 +81,7 @@ export function SidebarLayout({ children }: { children: React.ReactNode }) {
                 className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap border-2 ${
                   active
                     ? 'bg-[#D6FF3F] text-[#0B211A] border-[#D6FF3F] shadow-[3px_3px_0px_#FF7A29]'
-                    : 'border-transparent text-[#FFF6E9]/80 hover:bg-white/10 hover:text-[#FFF6E9]'
+                    : 'border-transparent text-white/90 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -98,8 +98,8 @@ export function SidebarLayout({ children }: { children: React.ReactNode }) {
               <Sparkles className="w-3.5 h-3.5" />
               Level {user.level}
             </span>
-            <span className="flex items-center gap-1 text-[#FF7A29] font-bold tabular-nums">
-              <Flame className="w-3.5 h-3.5" />
+            <span className="flex items-center gap-1 text-white font-bold tabular-nums">
+              <Flame className="w-3.5 h-3.5 text-[#FF7A29]" />
               {user.streak_days}d streak
             </span>
           </div>
@@ -109,7 +109,7 @@ export function SidebarLayout({ children }: { children: React.ReactNode }) {
               style={{ width: `${Math.max(10, levelProgress)}%` }}
             />
           </div>
-          <div className="flex justify-between text-[11px] text-[#FFF6E9]/80 tabular-nums font-mono">
+          <div className="flex justify-between text-[11px] text-white/90 tabular-nums font-mono">
             <span>{user.xp} XP</span>
             <span>{250 - (user.xp % 250)} to Lv.{Math.min(10, user.level + 1)}</span>
           </div>
@@ -118,14 +118,14 @@ export function SidebarLayout({ children }: { children: React.ReactNode }) {
 
       <div className="mt-5 pt-4 border-t border-white/15 flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-[#FFF6E9] truncate">{user.full_name}</p>
-          <p className="text-xs text-[#FFF6E9]/70 truncate">
+          <p className="text-sm font-semibold text-white truncate">{user.full_name}</p>
+          <p className="text-xs text-white/85 truncate">
             {user.branch} · {user.college}
           </p>
         </div>
         <button
           onClick={() => logout()}
-          className="p-2 rounded-xl border border-white/20 text-[#FFF6E9]/85 hover:bg-[#FF7A29] hover:text-[#0B211A] hover:border-[#0B211A] transition-colors shrink-0"
+          className="p-2 rounded-xl border border-white/20 text-white/90 hover:bg-[#FF7A29] hover:text-[#0B211A] hover:border-[#0B211A] transition-colors shrink-0"
           title="Sign out"
           aria-label="Sign out"
         >

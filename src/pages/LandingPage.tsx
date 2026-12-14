@@ -65,7 +65,7 @@ export function LandingPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#FFF6E9] text-[#5A5A4A]">
+    <div className="min-h-screen bg-[#FFF6E9] text-[#0B211A]">
       {/* Floating Pill Navbar */}
       <div className="sticky top-4 z-40 px-4 sm:px-6 pointer-events-none">
         <header className="pointer-events-auto max-w-[1120px] mx-auto px-4 sm:px-6 h-16 rounded-full bg-[#FFF6E9]/85 backdrop-blur-md border-2 border-[#0B211A] shadow-[4px_4px_0px_#0B211A] flex items-center justify-between gap-4">
@@ -83,19 +83,19 @@ export function LandingPage() {
             className="hidden md:flex items-center gap-6 text-sm font-semibold text-[#0B211A]"
             aria-label="Primary Navigation"
           >
-            <a href="#how-it-works" className="hover:text-[#FF7A29] transition-colors whitespace-nowrap">
+            <a href="#how-it-works" className="hover:underline underline-offset-4 transition-colors whitespace-nowrap">
               How it Works
             </a>
-            <a href="#features" className="hover:text-[#FF7A29] transition-colors whitespace-nowrap">
+            <a href="#features" className="hover:underline underline-offset-4 transition-colors whitespace-nowrap">
               Features
             </a>
-            <a href="#stories" className="hover:text-[#FF7A29] transition-colors whitespace-nowrap">
+            <a href="#stories" className="hover:underline underline-offset-4 transition-colors whitespace-nowrap">
               Stories
             </a>
-            <a href="#pricing" className="hover:text-[#FF7A29] transition-colors whitespace-nowrap">
+            <a href="#pricing" className="hover:underline underline-offset-4 transition-colors whitespace-nowrap">
               Pricing
             </a>
-            <a href="#faq" className="hover:text-[#FF7A29] transition-colors whitespace-nowrap">
+            <a href="#faq" className="hover:underline underline-offset-4 transition-colors whitespace-nowrap">
               FAQ
             </a>
           </nav>
@@ -151,7 +151,7 @@ export function LandingPage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.3 }}
-              className="text-base sm:text-lg text-[#5A5A4A] max-w-xl leading-relaxed mb-8"
+              className="text-base sm:text-lg text-[#3A3A3A] max-w-xl leading-relaxed mb-8"
             >
               Stop guessing what recruiters test. Compare your resume against 32+ real Indian tech JDs, unlock a friendly 4–12 week study plan, and clear coding rounds with calm confidence.
             </motion.p>
@@ -190,16 +190,16 @@ export function LandingPage() {
                 <Hero3DCanvasFallback />
               )}
 
-              <div className="p-5 bg-[#0B211A] text-[#FFF6E9] border-t-2 border-[#0B211A] flex items-center justify-between gap-4">
+              <div className="p-5 bg-[#0B211A] text-white border-t-2 border-[#0B211A] flex items-center justify-between gap-4">
                 <div>
                   <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#D6FF3F]">
                     Live Mentor Insight
                   </span>
-                  <p className="text-sm font-medium mt-0.5 text-[#FFF6E9]">
+                  <p className="text-sm font-medium mt-0.5 text-white">
                     &ldquo;Hey Kislay, you&apos;re just 3 skills away from Flipkart SDE role!&rdquo;
                   </p>
                 </div>
-                <div className="px-3 py-1.5 rounded-xl bg-[#D6FF3F] text-[#0B211A] border-2 border-[#FFF6E9] font-mono text-base font-bold tabular-nums shrink-0">
+                <div className="px-3 py-1.5 rounded-xl bg-[#D6FF3F] text-[#0B211A] border-2 border-white font-mono text-base font-bold tabular-nums shrink-0">
                   76%
                 </div>
               </div>
@@ -222,7 +222,7 @@ export function LandingPage() {
                   suffix={item.suffix}
                   className="font-heading text-3xl sm:text-4xl font-bold text-[#0B211A]"
                 />
-                <p className="text-xs sm:text-sm text-[#5A5A4A] mt-1 font-medium">{item.label}</p>
+                <p className="text-xs sm:text-sm text-[#3A3A3A] mt-1 font-medium">{item.label}</p>
               </Card>
             </RevealOnScroll>
           ))}
@@ -288,7 +288,7 @@ export function LandingPage() {
                       <Badge tone={card.tone}>{card.badge}</Badge>
                     </div>
                     <h3 className="font-heading text-xl font-bold text-[#0B211A] mb-2">{card.step}</h3>
-                    <p className="text-sm text-[#5A5A4A] leading-relaxed">{card.desc}</p>
+                    <p className="text-sm text-[#3A3A3A] leading-relaxed">{card.desc}</p>
                   </div>
                 </Card>
               </RevealOnScroll>
@@ -298,7 +298,7 @@ export function LandingPage() {
       </section>
 
       {/* Deep Forest Alternate Section: Bento Features */}
-      <section id="features" className="bg-[#0B211A] text-[#FFF6E9] py-16 border-y-2 border-[#0B211A]">
+      <section id="features" className="bg-[#0B211A] text-white py-16 border-y-2 border-[#0B211A]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8">
           <RevealOnScroll>
             <SectionHeading
@@ -330,7 +330,7 @@ export function LandingPage() {
                     <h3 className="font-heading text-xl font-bold text-[#0B211A]">
                       Daily Roadmaps with XP, Streaks &amp; PDF Export
                     </h3>
-                    <p className="text-sm text-[#5A5A4A] mt-2 leading-relaxed">
+                    <p className="text-sm text-[#3A3A3A] mt-2 leading-relaxed">
                       Drag-and-drop modules around semester exams, earn XP from Level 1 to 10, celebrate level-ups, and export crisp PDF study plans.
                     </p>
                   </div>
@@ -345,7 +345,7 @@ export function LandingPage() {
                     Compare JDs
                   </Badge>
                   <h3 className="font-heading text-lg font-bold text-[#0B211A]">Side-by-Side JD Comparison</h3>
-                  <p className="text-sm text-[#5A5A4A] mt-2 leading-relaxed">
+                  <p className="text-sm text-[#3A3A3A] mt-2 leading-relaxed">
                     Compare TCS Digital vs Flipkart SDE-1 or Razorpay vs Zeta side-by-side to spot overlapping skills and expected CTC bands.
                   </p>
                 </Card>
@@ -357,7 +357,7 @@ export function LandingPage() {
                     Code Sandbox
                   </Badge>
                   <h3 className="font-heading text-lg font-bold text-[#0B211A]">Proctored Coding Engine</h3>
-                  <p className="text-sm text-[#5A5A4A] mt-2 leading-relaxed">
+                  <p className="text-sm text-[#3A3A3A] mt-2 leading-relaxed">
                     Write Python, Java, or C++, run against 3 test cases, track tab switches, and download verified assessment certificates.
                   </p>
                 </Card>
@@ -369,7 +369,7 @@ export function LandingPage() {
                     Mock Studio
                   </Badge>
                   <h3 className="font-heading text-lg font-bold text-[#0B211A]">210+ HR &amp; Technical Q&amp;As</h3>
-                  <p className="text-sm text-[#5A5A4A] mt-2 leading-relaxed">
+                  <p className="text-sm text-[#3A3A3A] mt-2 leading-relaxed">
                     Filter company questions, answer in the Mock Interview Simulator with self-rating, and drill timed Quant, Logical, and Verbal aptitude.
                   </p>
                 </Card>
@@ -382,7 +382,7 @@ export function LandingPage() {
                     For T&amp;P Officers
                   </div>
                   <h3 className="font-heading text-lg font-bold text-[#0B211A]">Campus Batch Analytics &amp; CSV Sync</h3>
-                  <p className="text-sm text-[#0B211A]/85 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#0B211A] mt-2 leading-relaxed font-medium">
                     Bulk onboard students via CSV, catch batch-wide skill gaps early, post campus drives, and export placement readiness reports.
                   </p>
                 </Card>
@@ -441,7 +441,7 @@ export function LandingPage() {
                   />
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-[#0B211A] truncate">{story.name}</p>
-                    <p className="text-xs text-[#5A5A4A] truncate">{story.role}</p>
+                    <p className="text-xs text-[#3A3A3A] truncate">{story.role}</p>
                   </div>
                 </div>
               </Card>
@@ -470,9 +470,9 @@ export function LandingPage() {
                 <Badge tone="sand">Student Starter</Badge>
                 <div className="mt-4 flex items-baseline gap-2">
                   <span className="font-heading text-4xl font-bold text-[#0B211A]">₹0</span>
-                  <span className="text-sm text-[#5A5A4A] font-medium">forever free</span>
+                  <span className="text-sm text-[#3A3A3A] font-medium">forever free</span>
                 </div>
-                <p className="text-xs text-[#5A5A4A] mt-2">
+                <p className="text-xs text-[#3A3A3A] mt-2">
                   Everything a B.Tech, BCA, or MCA student needs to start closing skill gaps today.
                 </p>
                 <ul className="mt-6 space-y-3 text-sm text-[#0B211A]">
@@ -509,9 +509,9 @@ export function LandingPage() {
                 </div>
                 <div className="mt-4 flex items-baseline gap-2">
                   <span className="font-heading text-4xl font-bold text-[#0B211A]">₹299</span>
-                  <span className="text-sm text-[#0B211A]/80 font-semibold">/ semester</span>
+                  <span className="text-sm text-[#0B211A] font-semibold">/ semester</span>
                 </div>
-                <p className="text-xs text-[#0B211A]/85 mt-2 font-medium">
+                <p className="text-xs text-[#0B211A] mt-2 font-medium">
                   Built for final-year &amp; pre-final students targeting Day-1 product offers.
                 </p>
                 <ul className="mt-6 space-y-3 text-sm text-[#0B211A] font-medium">
@@ -541,13 +541,13 @@ export function LandingPage() {
               <div>
                 <Badge tone="lime">College T&amp;P Cell</Badge>
                 <div className="mt-4 flex items-baseline gap-2">
-                  <span className="font-heading text-4xl font-bold text-[#FFF6E9]">₹499</span>
-                  <span className="text-sm text-[#FFF6E9]/75">/ student / year</span>
+                  <span className="font-heading text-4xl font-bold text-white">₹499</span>
+                  <span className="text-sm text-white/90">/ student / year</span>
                 </div>
-                <p className="text-xs text-[#FFF6E9]/75 mt-2">
+                <p className="text-xs text-white/90 mt-2">
                   Full-batch visibility and campus placement drive orchestration for T&amp;P teams.
                 </p>
-                <ul className="mt-6 space-y-3 text-sm text-[#FFF6E9]/90">
+                <ul className="mt-6 space-y-3 text-sm text-white">
                   {[
                     'Placement Officer Analytics Dashboard',
                     'CSV Bulk Student Import & Readiness Reports',
@@ -595,7 +595,7 @@ export function LandingPage() {
                   />
                 </button>
                 {open && (
-                  <div className="px-6 pb-5 pt-1 text-sm text-[#5A5A4A] leading-relaxed border-t border-[#0B211A]/10">
+                  <div className="px-6 pb-5 pt-1 text-sm text-[#3A3A3A] leading-relaxed border-t border-[#0B211A]/10">
                     {item.a}
                   </div>
                 )}
@@ -606,15 +606,15 @@ export function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#0B211A] text-[#FFF6E9] border-t-2 border-[#0B211A] py-8 px-4 sm:px-8">
+      <footer className="bg-[#0B211A] text-white border-t-2 border-[#0B211A] py-8 px-4 sm:px-8">
         <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
           <div className="inline-flex items-center gap-2">
             <span className="w-7 h-7 rounded-lg bg-[#D6FF3F] text-[#0B211A] font-heading font-bold flex items-center justify-center">
               S
             </span>
-            <span className="font-heading font-bold text-[#FFF6E9]">SkillSetu</span>
+            <span className="font-heading font-bold text-white">SkillSetu</span>
           </div>
-          <span className="text-[#FFF6E9]/75 text-center">
+          <span className="text-white/90 text-center">
             Indian Campus at Golden Hour · Built for Engineering &amp; Degree Placements
           </span>
           <Button variant="lime" size="sm" onClick={() => setActiveView('auth')}>

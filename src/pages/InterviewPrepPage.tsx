@@ -155,7 +155,7 @@ export function InterviewPrepPage() {
         <div className="space-y-4">
           <Card className="p-5 flex flex-wrap items-center gap-3">
             <div className="relative flex-1 min-w-[200px]">
-              <Search className="w-4 h-4 text-[#5A5A4A] absolute left-3.5 top-2.5" />
+              <Search className="w-4 h-4 text-[#3A3A3A] absolute left-3.5 top-2.5" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -202,7 +202,7 @@ export function InterviewPrepPage() {
                       <div className="flex flex-wrap items-center gap-2 text-xs">
                         <Badge tone="lime">{q.company}</Badge>
                         <Badge tone="sand">{q.category}</Badge>
-                        <span className="text-[#5A5A4A] font-medium">{q.difficulty}</span>
+                        <span className="text-[#3A3A3A] font-medium">{q.difficulty}</span>
                       </div>
                       <p className="font-heading font-bold text-base text-[#0B211A]">{q.question}</p>
                     </div>
@@ -228,7 +228,7 @@ export function InterviewPrepPage() {
               <div className="flex items-center gap-2">
                 <Badge tone="lime">{mockQ.company}</Badge>
                 <Badge tone="sand">{mockQ.category}</Badge>
-                <span className="text-xs font-semibold text-[#5A5A4A]">{mockQ.difficulty}</span>
+                <span className="text-xs font-semibold text-[#3A3A3A]">{mockQ.difficulty}</span>
               </div>
               <Button variant="outline" size="sm" onClick={pickRandomMock}>
                 <RefreshCw className="w-3.5 h-3.5" />
@@ -290,7 +290,7 @@ export function InterviewPrepPage() {
           <Card className="lg:col-span-5 p-6 space-y-3">
             <h3 className="font-heading text-base font-bold text-[#0B211A]">Your Mock Answer Log</h3>
             {mockHistory.length === 0 ? (
-              <p className="text-xs text-[#5A5A4A]">
+              <p className="text-xs text-[#3A3A3A]">
                 Save your first mock interview answer to start building confidence tracking.
               </p>
             ) : (
@@ -300,12 +300,12 @@ export function InterviewPrepPage() {
                     key={h.id || i}
                     className="p-3.5 rounded-xl bg-[#FFF6E9] border-2 border-[#0B211A]/25 space-y-1"
                   >
-                    <div className="flex justify-between text-xs text-[#5A5A4A]">
+                    <div className="flex justify-between text-xs text-[#3A3A3A]">
                       <span className="font-bold text-[#0B211A]">{h.company}</span>
                       <Badge tone="lime">Rating: {h.self_rating}/5</Badge>
                     </div>
                     <p className="text-xs font-bold text-[#0B211A]">{h.question_text}</p>
-                    <p className="text-xs text-[#5A5A4A] line-clamp-2">{h.user_answer}</p>
+                    <p className="text-xs text-[#3A3A3A] line-clamp-2">{h.user_answer}</p>
                   </div>
                 ))}
               </div>
@@ -322,7 +322,7 @@ export function InterviewPrepPage() {
               <h2 className="font-heading text-lg font-bold text-[#0B211A]">
                 Placement Readiness Checklist
               </h2>
-              <p className="text-xs text-[#5A5A4A]">
+              <p className="text-xs text-[#3A3A3A]">
                 Tick off each verified milestone before Day-1 campus drives begin.
               </p>
             </div>
@@ -346,7 +346,7 @@ export function InterviewPrepPage() {
                     {checked ? (
                       <CheckSquare className="w-5 h-5 text-[#0B211A] shrink-0" />
                     ) : (
-                      <Square className="w-5 h-5 text-[#5A5A4A] shrink-0" />
+                      <Square className="w-5 h-5 text-[#3A3A3A] shrink-0" />
                     )}
                     {item.label}
                   </span>
@@ -366,7 +366,7 @@ export function InterviewPrepPage() {
               <h2 className="font-heading text-lg font-bold text-[#0B211A]">
                 Timed Aptitude Section (Quant · Logical · Verbal)
               </h2>
-              <p className="text-xs text-[#5A5A4A]">
+              <p className="text-xs text-[#3A3A3A]">
                 15 curated campus placement questions with step-by-step solutions
               </p>
             </div>

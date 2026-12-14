@@ -317,6 +317,34 @@ class LocalStore {
       this.data = seedInitialData();
       this.save();
     }
+
+    if (!this.data.users.some((u) => u.email === 'student@demo.com')) {
+      this.data.users.push({
+        id: 'usr-demo-student',
+        email: 'student@demo.com',
+        password_hash: bcrypt.hashSync('Demo1234', 12),
+        role: 'STUDENT',
+        is_verified: true,
+        is_active: true,
+        full_name: 'Kislay Raj (Demo)',
+        college: 'NIT Trichy',
+        branch: 'CSE',
+        graduation_year: 2026,
+        cgpa: 8.6,
+        linkedin_url: 'https://linkedin.com/in/kislayraj',
+        github_url: 'https://github.com/kislayraj',
+        photo_url: '/src/assets/images/avatar_student_kislay_1797249754964.jpg',
+        resume_url: '',
+        skills: ['Java', 'Python', 'React', 'TypeScript', 'SQL', 'PostgreSQL', 'Git', 'Data Structures', 'Algorithms'],
+        xp: 2450,
+        level: 4,
+        streak_days: 12,
+        readiness_checklist: { ats_done: true, linkedin_done: true, github_done: true, projects_done: true, mock_done: false },
+        reminder_time: '20:00',
+        created_at: new Date().toISOString(),
+      });
+      this.save();
+    }
   }
 
   get db(): DBSchema {

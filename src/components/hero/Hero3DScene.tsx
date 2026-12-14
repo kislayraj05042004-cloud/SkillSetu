@@ -112,7 +112,7 @@ export function HeroDashboardCard() {
             <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F] border border-[#0B211A]/40" />
           </div>
 
-          <span className="font-mono text-[11px] font-semibold text-[#5A5A4A] truncate">
+          <span className="font-mono text-[11px] font-semibold text-[#3A3A3A] truncate">
             skillsetu.app/dashboard
           </span>
 
@@ -127,7 +127,7 @@ export function HeroDashboardCard() {
           {/* Left Side (60%) */}
           <div className="sm:w-[60%] flex flex-col justify-between gap-3.5 min-w-0">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-[#5A5A4A]">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#3A3A3A]">
                 SKILL MATCH FOR FLIPKART SDE-1
               </p>
 
@@ -165,7 +165,7 @@ export function HeroDashboardCard() {
               <motion.span
                 animate={{ opacity: [1, 0.72, 1] }}
                 transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#FFE4DC] border border-[#0B211A] text-[10px] font-bold text-[#9A2E14]"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#FFE4DC] border border-[#0B211A] text-[10px] font-bold text-[#0B211A]"
               >
                 System Design ! Missing
               </motion.span>
@@ -196,16 +196,16 @@ export function HeroDashboardCard() {
         </div>
 
         {/* Bottom Dark Green Strip (#0B211A) */}
-        <div className="px-4 py-3 bg-[#0B211A] text-[#FFF6E9] border-t-2 border-[#0B211A] flex items-center justify-between gap-3">
+        <div className="px-4 py-3 bg-[#0B211A] text-white border-t-2 border-[#0B211A] flex items-center justify-between gap-3">
           <div className="min-w-0">
             <span className="block text-[10px] font-bold uppercase tracking-wider text-[#D6FF3F]">
               LIVE MENTOR INSIGHT
             </span>
-            <p className="text-xs font-medium text-[#FFF6E9] leading-snug mt-0.5">
+            <p className="text-xs font-medium text-white leading-snug mt-0.5">
               Hey Kislay, you&apos;re just 3 skills away from Flipkart SDE role!
             </p>
           </div>
-          <span className="px-2.5 py-1 rounded-lg bg-[#D6FF3F] text-[#0B211A] border border-[#FFF6E9] font-mono text-xs font-bold tabular-nums shrink-0">
+          <span className="px-2.5 py-1 rounded-lg bg-[#D6FF3F] text-[#0B211A] border border-white font-mono text-xs font-bold tabular-nums shrink-0">
             76%
           </span>
         </div>

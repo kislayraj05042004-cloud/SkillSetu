@@ -101,7 +101,7 @@ export const Card = React.memo(function Card({
 }: CardProps) {
   const toneCls: Record<CardTone, string> = {
     white: 'bg-white text-[#0B211A]',
-    forest: 'bg-[#0B211A] text-[#FFF6E9]',
+    forest: 'bg-[#0B211A] text-white',
     lime: 'bg-[#D6FF3F] text-[#0B211A]',
     sand: 'bg-[#FFF6E9] text-[#0B211A]',
   };
@@ -135,7 +135,7 @@ export const Badge = React.memo(function Badge({
     orange: 'bg-[#FF7A29] text-[#0B211A] border-[#0B211A]',
     forest: 'bg-[#0B211A] text-[#D6FF3F] border-[#0B211A]',
     sand: 'bg-[#FFF6E9] text-[#0B211A] border-[#0B211A]',
-    violet: 'bg-[#7C5CFF] text-white border-[#0B211A]',
+    violet: 'bg-[#E2DAFF] text-[#0B211A] border-[#0B211A]',
   };
 
   return (
@@ -288,7 +288,7 @@ export const ProgressRing = React.memo(function ProgressRing({
           duration={1.2}
           className="font-heading text-2xl sm:text-3xl font-bold text-[#0B211A]"
         />
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5A5A4A]">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#3A3A3A]">
           {label}
         </span>
       </div>
@@ -341,13 +341,13 @@ export const SectionHeading = React.memo(function SectionHeading({
       )}
       <h2
         className={`font-heading text-3xl sm:text-4xl font-bold leading-[1.1] ${
-          dark ? 'text-[#FFF6E9]' : 'text-[#0B211A]'
+          dark ? 'text-white' : 'text-[#0B211A]'
         }`}
       >
         {renderTitle()}
       </h2>
       {subtitle && (
-        <p className={`mt-3 text-sm sm:text-base leading-relaxed ${dark ? 'text-[#FFF6E9]/75' : 'text-[#5A5A4A]'}`}>
+        <p className={`mt-3 text-sm sm:text-base leading-relaxed ${dark ? 'text-white/90' : 'text-[#3A3A3A]'}`}>
           {subtitle}
         </p>
       )}

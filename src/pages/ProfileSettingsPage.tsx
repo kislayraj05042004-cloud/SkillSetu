@@ -138,7 +138,7 @@ export function ProfileSettingsPage() {
 
           <div className="space-y-2 min-w-0">
             <p className="font-heading font-bold text-lg text-[#0B211A] truncate">{user.full_name}</p>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#5A5A4A]">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#3A3A3A]">
               <span className="truncate">{user.email}</span>
               <Badge tone={user.is_verified ? 'lime' : 'orange'}>
                 {user.is_verified ? 'Verified' : 'Unverified'}
@@ -158,7 +158,7 @@ export function ProfileSettingsPage() {
               <FileText className="w-4 h-4" />
               Resume PDF (Auto Skill Sync)
             </h2>
-            <p className="text-xs text-[#5A5A4A] mt-1">
+            <p className="text-xs text-[#3A3A3A] mt-1">
               {user.resume_url
                 ? 'Resume uploaded and synced with our 524-skill NLP ontology.'
                 : 'Upload a PDF resume (max 2MB) to extract skills automatically.'}
@@ -290,7 +290,7 @@ export function ProfileSettingsPage() {
               <Trash2 className="w-4 h-4 text-[#FF7A29]" />
               Account Deactivation
             </h2>
-            <p className="text-xs text-[#5A5A4A] mt-1.5 leading-relaxed">
+            <p className="text-xs text-[#3A3A3A] mt-1.5 leading-relaxed">
               Deactivating your account revokes active sessions and hides your profile from campus placement drives.
             </p>
           </div>
@@ -306,7 +306,7 @@ export function ProfileSettingsPage() {
               </Button>
               <button
                 onClick={() => setConfirmDelete(false)}
-                className="text-xs font-bold text-[#5A5A4A] underline cursor-pointer"
+                className="text-xs font-bold text-[#3A3A3A] underline cursor-pointer"
               >
                 Cancel
               </button>

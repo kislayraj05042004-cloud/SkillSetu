@@ -205,16 +205,16 @@ export function SkillAnalyzerPage() {
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="font-heading font-bold text-lg text-[#0B211A]">{item.company_name}</p>
-                    <p className="text-xs text-[#5A5A4A]">{item.role_title}</p>
+                    <p className="text-xs text-[#3A3A3A]">{item.role_title}</p>
                   </div>
                   <Badge tone="lime">{item.match_score}% Match</Badge>
                 </div>
-                <p className="text-xs text-[#5A5A4A]">
+                <p className="text-xs text-[#3A3A3A]">
                   Est. CTC: <strong className="text-[#0B211A]">{item.salary_range_lpa}</strong> · Badge:{' '}
                   {item.readiness_badge}
                 </p>
                 <div>
-                  <p className="text-xs font-bold text-[#FF7A29] mb-1">
+                  <p className="text-xs font-bold text-[#0B211A] mb-1">
                     Missing ({item.missing_skills.length})
                   </p>
                   <p className="text-xs text-[#0B211A]">
@@ -294,7 +294,7 @@ export function SkillAnalyzerPage() {
         <Card className="lg:col-span-5 p-6 flex flex-col justify-between gap-4">
           <div className="space-y-4">
             <h2 className="font-heading text-lg font-bold text-[#0B211A]">2. Your Current Skillset</h2>
-            <p className="text-xs text-[#5A5A4A]">
+            <p className="text-xs text-[#3A3A3A]">
               Type abbreviations like JS, k8s, or py — our ontology normalizes them automatically.
             </p>
             <div className="flex gap-2">
@@ -321,7 +321,7 @@ export function SkillAnalyzerPage() {
                   {sk}
                   <button
                     onClick={() => handleRemoveSkill(sk)}
-                    className="text-[#5A5A4A] hover:text-[#FF7A29] cursor-pointer"
+                    className="text-[#3A3A3A] hover:text-[#FF7A29] cursor-pointer"
                     aria-label={`Remove ${sk}`}
                   >
                     <X className="w-3.5 h-3.5" />
@@ -359,7 +359,7 @@ export function SkillAnalyzerPage() {
                 <Badge tone="lime" className="mb-1.5">
                   {result.readiness_badge}
                 </Badge>
-                <p className="text-xs text-[#5A5A4A] mt-0.5 tabular-nums font-mono">
+                <p className="text-xs text-[#3A3A3A] mt-0.5 tabular-nums font-mono">
                   TF-IDF Cosine: {result.cosine_similarity}% · {result.salary_range_lpa}
                 </p>
               </div>
@@ -410,7 +410,7 @@ export function SkillAnalyzerPage() {
                   </motion.span>
                 ))}
                 {result.matched_skills.length === 0 && (
-                  <p className="text-xs text-[#5A5A4A]">No direct skill matches yet—add your core stack above.</p>
+                  <p className="text-xs text-[#3A3A3A]">No direct skill matches yet—add your core stack above.</p>
                 )}
               </div>
             </Card>
@@ -433,13 +433,13 @@ export function SkillAnalyzerPage() {
                   >
                     <div className="flex justify-between items-center text-xs">
                       <span className="font-bold text-[#0B211A]">{s.name}</span>
-                      <span className="font-mono text-[#7C5CFF] font-bold">{s.priority}</span>
+                      <span className="font-mono text-[#0B211A] font-bold">{s.priority}</span>
                     </div>
-                    <p className="text-[11px] text-[#5A5A4A]">Adjacent via {s.matched_via}</p>
+                    <p className="text-[11px] text-[#3A3A3A]">Adjacent via {s.matched_via}</p>
                   </motion.div>
                 ))}
                 {result.partial_skills.length === 0 && (
-                  <p className="text-xs text-[#5A5A4A]">No adjacent matches flagged for this JD.</p>
+                  <p className="text-xs text-[#3A3A3A]">No adjacent matches flagged for this JD.</p>
                 )}
               </div>
             </Card>
@@ -462,13 +462,13 @@ export function SkillAnalyzerPage() {
                   >
                     <div>
                       <p className="font-bold text-[#0B211A]">{s.name}</p>
-                      <p className="text-[11px] text-[#5A5A4A]">{s.category}</p>
+                      <p className="text-[11px] text-[#3A3A3A]">{s.category}</p>
                     </div>
                     <Badge tone={s.priority === 'High' ? 'orange' : 'sand'}>{s.priority}</Badge>
                   </motion.div>
                 ))}
                 {result.missing_skills.length === 0 && (
-                  <p className="text-xs text-[#5A5A4A]">Awesome! You match every extracted skill in this JD.</p>
+                  <p className="text-xs text-[#3A3A3A]">Awesome! You match every extracted skill in this JD.</p>
                 )}
               </div>
             </Card>
@@ -483,7 +483,7 @@ export function SkillAnalyzerPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm text-left">
                   <thead>
-                    <tr className="border-b-2 border-[#0B211A] text-xs text-[#5A5A4A]">
+                    <tr className="border-b-2 border-[#0B211A] text-xs text-[#3A3A3A]">
                       <th className="py-2 pr-4">Company &amp; Role</th>
                       <th className="py-2 pr-4 text-right">Match %</th>
                       <th className="py-2 pr-4">Readiness</th>
@@ -503,8 +503,8 @@ export function SkillAnalyzerPage() {
                         <td className="py-2.5 pr-4 text-right font-mono font-bold tabular-nums text-[#0B211A]">
                           {a.match_score}%
                         </td>
-                        <td className="py-2.5 pr-4 text-xs text-[#5A5A4A]">{a.readiness_badge}</td>
-                        <td className="py-2.5 text-right font-mono font-bold tabular-nums text-[#FF7A29]">
+                        <td className="py-2.5 pr-4 text-xs text-[#3A3A3A]">{a.readiness_badge}</td>
+                        <td className="py-2.5 text-right font-mono font-bold tabular-nums text-[#0B211A]">
                           {a.missing_skills.length}
                         </td>
                       </tr>

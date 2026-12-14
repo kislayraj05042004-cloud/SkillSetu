@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { apiRequest, setInMemoryToken } from '../services/api';
+import { clearDemoSession, getSavedDemoUser, isDemoMode } from '../services/demoMode';
 import type { RoadmapData, SkillAnalysisResult, UserProfile } from '../types';
 
 export type AppView =
@@ -16,6 +17,8 @@ export type AppView =
 interface AppState {
   user: UserProfile | null;
   authChecked: boolean;
+  demoMode: boolean;
+  demoToast: string | null;
   activeView: AppView;
   analyses: SkillAnalysisResult[];
   latestAnalysis: SkillAnalysisResult | null;
@@ -24,8 +27,13 @@ interface AppState {
 
   setActiveView: (view: AppView) => void;
   setErrorBanner: (msg: string | null) => void;
+  setDemoToast: (msg: string | null) => void;
   bootstrapSession: () => Promise<void>;
-  setAuthenticatedUser: (user: UserProfile, accessToken: string) => void;
+  setAuthenticatedUser: (
+    user: UserProfile,
+    accessToken: string,
+    opts?: { demoMode?: boolean; demoToast?: string | null }
+  ) => void;
   logout: () => Promise<void>;
   refreshProfile: () => Promise<void>;
   fetchHistoryAndRoadmap: () => Promise<void>;
@@ -37,6 +45,8 @@ interface AppState {
 export const useAppStore = create<AppState>((set, get) => ({
   user: null,
   authChecked: false,
+  demoMode: isDemoMode(),
+  demoToast: null,
   activeView: 'landing',
   analyses: [],
   latestAnalysis: null,
@@ -45,27 +55,61 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   setActiveView: (view) => set({ activeView: view, errorBanner: null }),
   setErrorBanner: (msg) => set({ errorBanner: msg }),
+  setDemoToast: (msg) => set({ demoToast: msg }),
 
   bootstrapSession: async () => {
+    if (isDemoMode()) {
+      const demoUser = getSavedDemoUser();
+      if (demoUser) {
+        setInMemoryToken('demo-local-token');
+        set({
+          user: demoUser,
+          demoMode: true,
+          authChecked: true,
+          activeView: demoUser.role === 'STUDENT' ? 'dashboard' : 'admin',
+        });
+        await get().fetchHistoryAndRoadmap();
+        return;
+      }
+    }
+
     try {
-      const res = await apiRequest<{ access_token: string; user: UserProfile }>('/auth/refresh', { method: 'POST' }, false);
+      const res = await apiRequest<{ access_token: string; user: UserProfile }>(
+        '/auth/refresh',
+        { method: 'POST' },
+        false
+      );
+      if (res.isDemo) {
+        // Do not auto-login unauthenticated landing page visitors into Demo Mode on initial refresh
+        clearDemoSession();
+        setInMemoryToken(null);
+        set({ user: null, demoMode: false, authChecked: true });
+        return;
+      }
       setInMemoryToken(res.data.access_token);
       set({
         user: res.data.user,
+        demoMode: false,
         authChecked: true,
         activeView: res.data.user.role === 'STUDENT' ? 'dashboard' : 'admin',
       });
       await get().fetchHistoryAndRoadmap();
     } catch {
       setInMemoryToken(null);
-      set({ user: null, authChecked: true });
+      set({ user: null, demoMode: false, authChecked: true });
     }
   },
 
-  setAuthenticatedUser: (user, accessToken) => {
+  setAuthenticatedUser: (user, accessToken, opts) => {
+    const isDemo = Boolean(opts?.demoMode);
+    if (!isDemo) {
+      clearDemoSession();
+    }
     setInMemoryToken(accessToken);
     set({
       user,
+      demoMode: isDemo,
+      demoToast: opts?.demoToast ?? null,
       authChecked: true,
       activeView: user.role === 'STUDENT' ? 'dashboard' : 'admin',
       errorBanner: null,
@@ -75,13 +119,18 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   logout: async () => {
     try {
-      await apiRequest('/auth/logout', { method: 'POST' }, false);
+      if (!get().demoMode) {
+        await apiRequest('/auth/logout', { method: 'POST' }, false);
+      }
     } catch {
       /* ignore */
     }
+    clearDemoSession();
     setInMemoryToken(null);
     set({
       user: null,
+      demoMode: false,
+      demoToast: null,
       analyses: [],
       latestAnalysis: null,
       roadmap: null,
@@ -91,7 +140,7 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   refreshProfile: async () => {
     const res = await apiRequest<UserProfile>('/profile/me');
-    set({ user: res.data });
+    set({ user: res.data, demoMode: Boolean(res.isDemo) || get().demoMode });
   },
 
   fetchHistoryAndRoadmap: async () => {
